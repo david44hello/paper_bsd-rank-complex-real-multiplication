@@ -1,0 +1,181 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+import BSDArtinCMRM
+
+#check @BSDArtinCMRM.main_cm_equivariant_artin_rank
+#print axioms BSDArtinCMRM.main_cm_equivariant_artin_rank
+#check @BSDArtinCMRM.main_cm_bsd_rank
+#print axioms BSDArtinCMRM.main_cm_bsd_rank
+#check @BSDArtinCMRM.main_rm_embedding_equivariant_rank
+#print axioms BSDArtinCMRM.main_rm_embedding_equivariant_rank
+#check @BSDArtinCMRM.main_rm_total_equivariant_rank
+#print axioms BSDArtinCMRM.main_rm_total_equivariant_rank
+#check @BSDArtinCMRM.main_rm_bsd_rank_and_embedding_independence
+#print axioms BSDArtinCMRM.main_rm_bsd_rank_and_embedding_independence
+#check @BSDArtinCMRM.main_rm_intermediate_field_equivariant_rank
+#print axioms BSDArtinCMRM.main_rm_intermediate_field_equivariant_rank
+#check @BSDArtinCMRM.main_isogenous_product_equivariant_rank
+#print axioms BSDArtinCMRM.main_isogenous_product_equivariant_rank
+#check @BSDArtinCMRM.prop_rm_dichotomy
+#print axioms BSDArtinCMRM.prop_rm_dichotomy
+#check @BSDArtinCMRM.cm_step1_isotypic_shapiro
+#print axioms BSDArtinCMRM.cm_step1_isotypic_shapiro
+#check @BSDArtinCMRM.cm_step2_character_shift_unit
+#print axioms BSDArtinCMRM.cm_step2_character_shift_unit
+#check @BSDArtinCMRM.cm_step3_skolem_noether_matrix
+#print axioms BSDArtinCMRM.cm_step3_skolem_noether_matrix
+#check @BSDArtinCMRM.cm_step3_double_centralizer_division
+#print axioms BSDArtinCMRM.cm_step3_double_centralizer_division
+#check @BSDArtinCMRM.cm_step3_rosati_positivity_cm
+#print axioms BSDArtinCMRM.cm_step3_rosati_positivity_cm
+#check @BSDArtinCMRM.thm_cm_cyclic_reduction
+#print axioms BSDArtinCMRM.thm_cm_cyclic_reduction
+#check @BSDArtinCMRM.rem_trace_gram_polarization
+#print axioms BSDArtinCMRM.rem_trace_gram_polarization
+#check @BSDArtinCMRM.rem_split_cm_centralizer
+#print axioms BSDArtinCMRM.rem_split_cm_centralizer
+#check @BSDArtinCMRM.cyclic_class_function_spanning
+#print axioms BSDArtinCMRM.cyclic_class_function_spanning
+#check @BSDArtinCMRM.thm_brauer_assembly_cm
+#print axioms BSDArtinCMRM.thm_brauer_assembly_cm
+#check @BSDArtinCMRM.thm_brauer_assembly_rm
+#print axioms BSDArtinCMRM.thm_brauer_assembly_rm
+#check @BSDArtinCMRM.prop_rm_completion_galois_tower
+#print axioms BSDArtinCMRM.prop_rm_completion_galois_tower
+#check @BSDArtinCMRM.lem_mixed_local_weighted_nef
+#print axioms BSDArtinCMRM.lem_mixed_local_weighted_nef
+#check @BSDArtinCMRM.prop_mixed_exchange_matrix
+#print axioms BSDArtinCMRM.prop_mixed_exchange_matrix
+#check @BSDArtinCMRM.prop_upper_rm_limit_squeeze
+#print axioms BSDArtinCMRM.prop_upper_rm_limit_squeeze
+#check @BSDArtinCMRM.prop_upper_rm_frobenius_irrational
+#print axioms BSDArtinCMRM.prop_upper_rm_frobenius_irrational
+#check @BSDArtinCMRM.sec4_quaternion_star_inclusion
+#print axioms BSDArtinCMRM.sec4_quaternion_star_inclusion
+#check @BSDArtinCMRM.lem_block_volume_integrality
+#print axioms BSDArtinCMRM.lem_block_volume_integrality
+#check @BSDArtinCMRM.lem_probe_averaged_expectation
+#print axioms BSDArtinCMRM.lem_probe_averaged_expectation
+#check @BSDArtinCMRM.sec4_direction_count_and_gram
+#print axioms BSDArtinCMRM.sec4_direction_count_and_gram
+#check @BSDArtinCMRM.prop_width_cost_telescoping
+#print axioms BSDArtinCMRM.prop_width_cost_telescoping
+#check @BSDArtinCMRM.prop_lower_bound_field_and_relation
+#print axioms BSDArtinCMRM.prop_lower_bound_field_and_relation
+#check @BSDArtinCMRM.lem_local_euler_nonzero_at_one
+#print axioms BSDArtinCMRM.lem_local_euler_nonzero_at_one
+#check @BSDArtinCMRM.lem_archimedean_gamma_factor
+#print axioms BSDArtinCMRM.lem_archimedean_gamma_factor
+#check @BSDArtinCMRM.lem_local_artin_cyclic_det
+#print axioms BSDArtinCMRM.lem_local_artin_cyclic_det
+#check @BSDArtinCMRM.lem_cm_functional_eq_order_symm
+#print axioms BSDArtinCMRM.lem_cm_functional_eq_order_symm
+#check @BSDArtinCMRM.prop_rm_completion_analytic_quotient
+#print axioms BSDArtinCMRM.prop_rm_completion_analytic_quotient
+#check @BSDArtinCMRM.prop_upper_rm_gain_squeeze
+#print axioms BSDArtinCMRM.prop_upper_rm_gain_squeeze
+#check @BSDArtinCMRM.prop_upper_rm_angle_irrational
+#print axioms BSDArtinCMRM.prop_upper_rm_angle_irrational
+#check @BSDArtinCMRM.prop_width_cost_telescoping_full
+#print axioms BSDArtinCMRM.prop_width_cost_telescoping_full
+#check @BSDArtinCMRM.prop_lower_bound_relation_limit
+#print axioms BSDArtinCMRM.prop_lower_bound_relation_limit
+#check @BSDArtinCMRM.prop_lower_bound_subspace_dim
+#print axioms BSDArtinCMRM.prop_lower_bound_subspace_dim
+#check @BSDArtinCMRM.prop_lower_bound_ekernel_to_homMultiplicity
+#print axioms BSDArtinCMRM.prop_lower_bound_ekernel_to_homMultiplicity
+#check @BSDArtinCMRM.prop_lower_bound_real_char_rmark
+#print axioms BSDArtinCMRM.prop_lower_bound_real_char_rmark
+#check @BSDArtinCMRM.lem_euler_product_iso_and_prod
+#print axioms BSDArtinCMRM.lem_euler_product_iso_and_prod
+#check @BSDArtinCMRM.lem_euler_product_twist_invariance
+#print axioms BSDArtinCMRM.lem_euler_product_twist_invariance
+#check @BSDArtinCMRM.cm_step1_idempotent_orbit_decomp
+#print axioms BSDArtinCMRM.cm_step1_idempotent_orbit_decomp
+#check @BSDArtinCMRM.cm_step2_and_rm_cm_twisted_aut
+#print axioms BSDArtinCMRM.cm_step2_and_rm_cm_twisted_aut
+#check @BSDArtinCMRM.cm_step3_rosati_and_fixed_division_cm_field
+#print axioms BSDArtinCMRM.cm_step3_rosati_and_fixed_division_cm_field
+#check @BSDArtinCMRM.lem_local_artin_induction_and_products
+#print axioms BSDArtinCMRM.lem_local_artin_induction_and_products
+#check @BSDArtinCMRM.lem_local_artin_mackey_inertia
+#print axioms BSDArtinCMRM.lem_local_artin_mackey_inertia
+#check @BSDArtinCMRM.rm_dichotomy_assembly_wiring
+#print axioms BSDArtinCMRM.rm_dichotomy_assembly_wiring
+#check @BSDArtinCMRM.lem_calibration_simplex_and_row_crossing
+#print axioms BSDArtinCMRM.lem_calibration_simplex_and_row_crossing
+#check @BSDArtinCMRM.prop_rm_placewise_bracket_params
+#print axioms BSDArtinCMRM.prop_rm_placewise_bracket_params
+#check @BSDArtinCMRM.sec4_convolution_idempotent_and_orbit_avg
+#print axioms BSDArtinCMRM.sec4_convolution_idempotent_and_orbit_avg
+#check @BSDArtinCMRM.sec4_tracial_energy_and_quaternion_block
+#print axioms BSDArtinCMRM.sec4_tracial_energy_and_quaternion_block
+#check @BSDArtinCMRM.lem_compressed_trace_radical_quotient_eq
+#print axioms BSDArtinCMRM.lem_compressed_trace_radical_quotient_eq
+#check @BSDArtinCMRM.sec4_choquet_submodular_and_class_bounds
+#print axioms BSDArtinCMRM.sec4_choquet_submodular_and_class_bounds
+#check @BSDArtinCMRM.sec5_calibration_and_retention_bounds
+#print axioms BSDArtinCMRM.sec5_calibration_and_retention_bounds
+#check @BSDArtinCMRM.lem_block_volume_germ_and_gronwall
+#print axioms BSDArtinCMRM.lem_block_volume_germ_and_gronwall
+#check @BSDArtinCMRM.lem_probe_presentation_and_residual
+#print axioms BSDArtinCMRM.lem_probe_presentation_and_residual
+#check @BSDArtinCMRM.sec4_direction_extraction_eq46
+#print axioms BSDArtinCMRM.sec4_direction_extraction_eq46
+#check @BSDArtinCMRM.lem_lift_spreading_and_joint_cosine
+#print axioms BSDArtinCMRM.lem_lift_spreading_and_joint_cosine
+#check @BSDArtinCMRM.lem_primitive_order_and_conductor
+#print axioms BSDArtinCMRM.lem_primitive_order_and_conductor
+#check @BSDArtinCMRM.prop_mixed_dyadic_exchange_and_resistance
+#print axioms BSDArtinCMRM.prop_mixed_dyadic_exchange_and_resistance
+#check @BSDArtinCMRM.prop_lower_bound_support_and_deg_one
+#print axioms BSDArtinCMRM.prop_lower_bound_support_and_deg_one
+#check @BSDArtinCMRM.block123_interface_closure
+#print axioms BSDArtinCMRM.block123_interface_closure
+#check @BSDArtinCMRM.prop31_virtual_quotient_and_lfun_completion
+#print axioms BSDArtinCMRM.prop31_virtual_quotient_and_lfun_completion
+#check @BSDArtinCMRM.prop36_four_interval_shift_upper_bound
+#print axioms BSDArtinCMRM.prop36_four_interval_shift_upper_bound
+#check @BSDArtinCMRM.prop64_equivariance_and_geometric_bundle
+#print axioms BSDArtinCMRM.prop64_equivariance_and_geometric_bundle
+#check @BSDArtinCMRM.prop64_block5_final_list2_steps
+#print axioms BSDArtinCMRM.prop64_block5_final_list2_steps
+#check @BSDArtinCMRM.prop64_block5_list2_algebra_extras
+#print axioms BSDArtinCMRM.prop64_block5_list2_algebra_extras
+#check @BSDArtinCMRM.prop64_block5_sec45_deep_deductions
+#print axioms BSDArtinCMRM.prop64_block5_sec45_deep_deductions
+#check @BSDArtinCMRM.prop64_from_separated_inputs
+#print axioms BSDArtinCMRM.prop64_from_separated_inputs
+#check @BSDArtinCMRM.Inputs.prop64_from_separated_inputs_nonreal
+#print axioms BSDArtinCMRM.Inputs.prop64_from_separated_inputs_nonreal
+#check @BSDArtinCMRM.Inputs.prop64_from_separated_inputs_real
+#print axioms BSDArtinCMRM.Inputs.prop64_from_separated_inputs_real
+#check @BSDArtinCMRM.Inputs.step4eA_finite_subgroup_reduction
+#print axioms BSDArtinCMRM.Inputs.step4eA_finite_subgroup_reduction
+#check @BSDArtinCMRM.Inputs.step4eB_direction_extraction_nonreal
+#print axioms BSDArtinCMRM.Inputs.step4eB_direction_extraction_nonreal
+#check @BSDArtinCMRM.Inputs.step4eB_direction_extraction_real
+#print axioms BSDArtinCMRM.Inputs.step4eB_direction_extraction_real
+#check @BSDArtinCMRM.Inputs.step4eC_calib_retention_telescoping
+#print axioms BSDArtinCMRM.Inputs.step4eC_calib_retention_telescoping
+#check @BSDArtinCMRM.Inputs.step1c3_equivariance_nonreal
+#print axioms BSDArtinCMRM.Inputs.step1c3_equivariance_nonreal
+#check @BSDArtinCMRM.Inputs.step1c3_eigen_real
+#print axioms BSDArtinCMRM.Inputs.step1c3_eigen_real
+#check @BSDArtinCMRM.Inputs.step2c2_descend_points_to_mw
+#print axioms BSDArtinCMRM.Inputs.step2c2_descend_points_to_mw
+#check @BSDArtinCMRM.Inputs.step3b1_relation_bound
+#print axioms BSDArtinCMRM.Inputs.step3b1_relation_bound
+#check @BSDArtinCMRM.Inputs.Witnesses.witness_4eA
+#print axioms BSDArtinCMRM.Inputs.Witnesses.witness_4eA
+#check @BSDArtinCMRM.Inputs.Witnesses.witness_4eB
+#print axioms BSDArtinCMRM.Inputs.Witnesses.witness_4eB
+#check @BSDArtinCMRM.Inputs.Witnesses.witness_4eC
+#print axioms BSDArtinCMRM.Inputs.Witnesses.witness_4eC
+#check @BSDArtinCMRM.Inputs.Witnesses.witness_1c3
+#print axioms BSDArtinCMRM.Inputs.Witnesses.witness_1c3
+#check @BSDArtinCMRM.Inputs.Witnesses.witness_2c2
+#print axioms BSDArtinCMRM.Inputs.Witnesses.witness_2c2
+#check @BSDArtinCMRM.Inputs.Witnesses.witness_3b1
+#print axioms BSDArtinCMRM.Inputs.Witnesses.witness_3b1

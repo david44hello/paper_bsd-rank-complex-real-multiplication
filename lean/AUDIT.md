@@ -1,0 +1,96 @@
+# Kernel axiom audit
+
+Lean reported dependencies for 88 distinct declarations in 88 mapped rows of CLAIM_MAP.tsv. Rows without a declaration: 0.
+
+The permitted kernel axioms are `propext`, `Classical.choice` and `Quot.sound`. CLAIM_MAP.tsv describes the scope of each statement.
+
+| Lean declaration | CLAIM_MAP.tsv lines | Kernel axioms |
+| --- | --- | --- |
+| `BSDArtinCMRM.Inputs.Witnesses.witness_1c3` | 87 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.Inputs.Witnesses.witness_2c2` | 88 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.Inputs.Witnesses.witness_3b1` | 89 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.Inputs.Witnesses.witness_4eA` | 84 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.Inputs.Witnesses.witness_4eB` | 85 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.Inputs.Witnesses.witness_4eC` | 86 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.Inputs.prop64_from_separated_inputs_nonreal` | 74 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.Inputs.prop64_from_separated_inputs_real` | 75 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.Inputs.step1c3_eigen_real` | 81 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.Inputs.step1c3_equivariance_nonreal` | 80 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.Inputs.step2c2_descend_points_to_mw` | 82 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.Inputs.step3b1_relation_bound` | 83 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.Inputs.step4eA_finite_subgroup_reduction` | 76 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.Inputs.step4eB_direction_extraction_nonreal` | 77 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.Inputs.step4eB_direction_extraction_real` | 78 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.Inputs.step4eC_calib_retention_telescoping` | 79 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.block123_interface_closure` | 66 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.cm_step1_idempotent_orbit_decomp` | 46 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.cm_step1_isotypic_shapiro` | 10 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.cm_step2_and_rm_cm_twisted_aut` | 47 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.cm_step2_character_shift_unit` | 11 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.cm_step3_double_centralizer_division` | 13 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.cm_step3_rosati_and_fixed_division_cm_field` | 48 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.cm_step3_rosati_positivity_cm` | 14 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.cm_step3_skolem_noether_matrix` | 12 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.cyclic_class_function_spanning` | 18 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.lem_archimedean_gamma_factor` | 33 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.lem_block_volume_germ_and_gronwall` | 59 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.lem_block_volume_integrality` | 27 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.lem_calibration_simplex_and_row_crossing` | 52 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.lem_cm_functional_eq_order_symm` | 35 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.lem_compressed_trace_radical_quotient_eq` | 56 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.lem_euler_product_iso_and_prod` | 44 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.lem_euler_product_twist_invariance` | 45 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.lem_lift_spreading_and_joint_cosine` | 62 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.lem_local_artin_cyclic_det` | 34 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.lem_local_artin_induction_and_products` | 49 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.lem_local_artin_mackey_inertia` | 50 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.lem_local_euler_nonzero_at_one` | 32 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.lem_mixed_local_weighted_nef` | 22 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.lem_primitive_order_and_conductor` | 63 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.lem_probe_averaged_expectation` | 28 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.lem_probe_presentation_and_residual` | 60 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.main_cm_bsd_rank` | 3 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.main_cm_equivariant_artin_rank` | 2 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.main_isogenous_product_equivariant_rank` | 8 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.main_rm_bsd_rank_and_embedding_independence` | 6 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.main_rm_embedding_equivariant_rank` | 4 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.main_rm_intermediate_field_equivariant_rank` | 7 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.main_rm_total_equivariant_rank` | 5 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop31_virtual_quotient_and_lfun_completion` | 67 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop36_four_interval_shift_upper_bound` | 68 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop64_block5_final_list2_steps` | 70 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop64_block5_list2_algebra_extras` | 71 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop64_block5_sec45_deep_deductions` | 72 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop64_equivariance_and_geometric_bundle` | 69 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop64_from_separated_inputs` | 73 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop_lower_bound_ekernel_to_homMultiplicity` | 42 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop_lower_bound_field_and_relation` | 31 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop_lower_bound_real_char_rmark` | 43 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop_lower_bound_relation_limit` | 40 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop_lower_bound_subspace_dim` | 41 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop_lower_bound_support_and_deg_one` | 65 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop_mixed_dyadic_exchange_and_resistance` | 64 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop_mixed_exchange_matrix` | 23 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop_rm_completion_analytic_quotient` | 36 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop_rm_completion_galois_tower` | 21 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop_rm_dichotomy` | 9 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop_rm_placewise_bracket_params` | 53 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop_upper_rm_angle_irrational` | 38 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop_upper_rm_frobenius_irrational` | 25 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop_upper_rm_gain_squeeze` | 37 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop_upper_rm_limit_squeeze` | 24 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop_width_cost_telescoping` | 30 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.prop_width_cost_telescoping_full` | 39 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.rem_split_cm_centralizer` | 17 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.rem_trace_gram_polarization` | 16 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.rm_dichotomy_assembly_wiring` | 51 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.sec4_choquet_submodular_and_class_bounds` | 57 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.sec4_convolution_idempotent_and_orbit_avg` | 54 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.sec4_direction_count_and_gram` | 29 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.sec4_direction_extraction_eq46` | 61 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.sec4_quaternion_star_inclusion` | 26 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.sec4_tracial_energy_and_quaternion_block` | 55 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.sec5_calibration_and_retention_bounds` | 58 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.thm_brauer_assembly_cm` | 19 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.thm_brauer_assembly_rm` | 20 | `Classical.choice`, `Quot.sound`, `propext` |
+| `BSDArtinCMRM.thm_cm_cyclic_reduction` | 15 | `Classical.choice`, `Quot.sound`, `propext` |
