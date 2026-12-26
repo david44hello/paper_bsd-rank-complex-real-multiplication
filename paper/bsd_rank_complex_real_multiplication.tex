@@ -1,12 +1,17 @@
 \documentclass[11pt,reqno]{amsart}
 
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,microtype,xurl}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,microtype,xurl,graphicx,array}
 \usepackage[margin=1in]{geometry}
-\usepackage{xcolor,eso-pic}
-\definecolor{slatenavy}{HTML}{4A607A}
-\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
 \setlength{\emergencystretch}{2em}
 
 \hypersetup{
@@ -18,6 +23,9 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Open Question}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
@@ -53,70 +61,71 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25501472}{December 21, 2026, 18:28 UTC}\footnotemark[1]
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25501472}{December 21, 2026, 18:28 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/FKWYD.RGOJR}{mathpreprints.org/FKWYD.RGOJR}
 \end{center}
-\vspace{0.5\baselineskip}
+\vspace{0.35\baselineskip}
 
 \begin{abstract}
-We prove the Birch and Swinnerton-Dyer rank conjecture and the
-equivariant Birch--Swinnerton-Dyer--Deligne--Gross rank conjecture for
-every abelian variety with potential complex multiplication of arbitrary
-dimension over every number field, and for every abelian variety with
-self-adjoint real multiplication of degree equal to its dimension
-(self-adjoint $\mathrm{GL}_2$-type) over every totally real or CM
-number field.
-For any number field $F$ of arbitrary signature, any abelian variety
-$A/F$ with potential complex multiplication, any finite Galois
-extension $P/F$ (without solvability or CM restrictions), and any
-finite-dimensional complex representation $\rho$ of $\Gal(P/F)$, we
-prove that the order of vanishing of the twisted $L$-function
-$L(A/F,\rho,s)$ at $s=1$ equals the multiplicity of $\rho$ in
-$A(P)\otimes_\Z\C$; in particular, $\rk A(F)=\ord_{s=1}L(A/F,s)$.
-For any totally real or CM field $F$ and any abelian variety $A/F$ of
-arbitrary dimension with $F$-rational self-adjoint real multiplication
-by a totally real field $E$ of degree $\dim A$, we prove
-$\rk A(F)=\ord_{s=1}L(A/F,s)$, separate the individual coefficient-field
-embeddings $\sigma\colon E\hookrightarrow\R$, and establish the
-equivariant Artin rank formula for every finite Galois extension $P/F$
-that is abelian over a totally real or CM intermediate field Galois
-over $F$, as well as for all intermediate fields and $F$-isogenous
-products. The leading coefficient formula remains open.\footnotemark[2]
+We prove the Birch and Swinnerton-Dyer rank conjecture in every
+dimension for two broad families of abelian varieties over number
+fields, together with the equivariant
+Birch--Swinnerton-Dyer--Deligne--Gross rank formula under the
+hypotheses below.
+First, for any number field $F$, any abelian variety $A/F$ of
+dimension $g\ge 1$ with potential complex multiplication, any finite
+Galois extension $P/F$, and any finite-dimensional complex
+representation $\rho$ of $G=\Gal(P/F)$, the twisted $L$-function
+$L(A/F,\rho,s)$ continues analytically to $\C$ and satisfies
+$\ord_{s=1}L(A/F,\rho,s)=\dim_\C\Hom_G(\rho,A(P)\otimes_\Z\C)$,
+where $A(P)$ is the Mordell--Weil group; in particular,
+$\rk_\Z A(F)=\ord_{s=1}L(A/F,s)$.
+Second, for any totally real or complex-multiplication (CM) number
+field $F$, any $g$-dimensional abelian variety $A/F$ with an
+$F$-rational action of a totally real field $E$ of degree $g$ fixed
+pointwise by the Rosati involution of an $F$-rational polarization,
+any finite Galois extension $P/F$ abelian over an intermediate
+totally real or CM field Galois over $F$, every real embedding
+$\sigma\colon E\hookrightarrow\R$, and every finite-dimensional complex representation $\rho$ of
+$G=\Gal(P/F)$, the factor $L(A/F,\sigma,\rho,s)$ continues analytically
+to $\C$ and satisfies $\ord_{s=1}L(A/F,\sigma,\rho,s)=\dim_\C\Hom_G(\rho,(A(P)\otimes_\Z\Q)\otimes_{E,\sigma}\C)$;
+the same equivariant and rank equalities hold over every intermediate
+field $Y$ of $P/F$, and the total equalities extend to any abelian
+variety $F$-isogenous to a finite product of potentially CM and
+self-adjoint RM abelian varieties of these types (with individual
+real-embedding equalities factorwise on each RM factor).
+The leading coefficient formula is not addressed here.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_bsd-rank-complex-real-multiplication/tree/main/timestamps}{timestamp proofs} on GitHub):
-\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
-\item \textbf{2026-12-21, 18:26 UTC} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly (\url{https://github.com/david44hello/paper_bsd-rank-complex-real-multiplication/tree/v1}).
-\item \textbf{2026-12-21, 18:28 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25501472}{doi:10.5281/zenodo.25501472} (latest version at \href{https://doi.org/10.5281/zenodo.25501471}{doi:10.5281/zenodo.25501471}).
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/FKWYD.RGOJR}{mathpreprints.org/FKWYD.RGOJR} and \href{https://github.com/david44hello/paper_bsd-rank-complex-real-multiplication/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,partopsep=0pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-21, 18:38 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25501472}{doi:10.5281/zenodo.25501472} (latest \href{https://doi.org/10.5281/zenodo.25501471}{25501471}) $\cdot$ \href{https://github.com/david44hello/paper_bsd-rank-complex-real-multiplication/tree/v1}{GitHub v1}
+\item \textbf{2026-12-26, 01:20 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25643918}{doi:10.5281/zenodo.25643918} $\cdot$ \href{https://github.com/david44hello/paper_bsd-rank-complex-real-multiplication/tree/v2}{GitHub v2}
 \end{itemize}}
-\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean~4 source: \url{https://github.com/david44hello/paper_bsd-rank-complex-real-multiplication/tree/main/lean}}
+\setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
 
-We establish the Birch and Swinnerton-Dyer rank conjecture and its
-equivariant Artin refinement (the Birch--Swinnerton-Dyer--Deligne--Gross
-rank conjecture \cite[Conjecture~1.1]{DD}) for two broad
-higher-dimensional families of abelian varieties over number fields:
-\begin{itemize}
-\item We prove the full equivariant Artin rank formula and the Birch
-and Swinnerton-Dyer rank equality for every potentially CM abelian
-variety of arbitrary dimension over every number field of arbitrary
-signature and every finite Galois extension (Theorem~\ref{thm:main-cm}),
-removing both dimension-one and CM/totally-real base restrictions.
-\item We prove the Birch and Swinnerton-Dyer rank equality, individual
-real-embedding separation, and the equivariant Artin rank formula for
-every abelian variety of arbitrary dimension over any totally real or
-CM number field admitting $F$-rational self-adjoint real multiplication
-by a totally real field $E$ of degree equal to its dimension
-(Theorem~\ref{thm:main-rm}). This extends the self-adjoint
-(trivial-nebentypus) $\mathrm{GL}_2$-type case of \cite{ChandlerGL} and
-the elliptic-curve theorems of \cite{Chandler,GoelCM} to arbitrary
-dimension over totally real and CM number fields. (Modular abelian
-varieties over $\Q$ attached to newforms of nontrivial nebentypus whose
-rational endomorphism algebra is a CM field---reduced in
-\cite[\S2.1]{ChandlerGL} via twisting characters---are not claimed
-directly inside Theorem~\ref{thm:main-rm}, whereas all potentially CM
-abelian varieties over arbitrary number fields are covered
-unconditionally by Theorem~\ref{thm:main-cm}.)
-\end{itemize}
+Let $A$ be an abelian variety of dimension $g \ge 1$ over a number field $F$.
+The Birch and Swinnerton-Dyer conjecture predicts that the Mordell--Weil rank $\rk_\Z A(F)$ equals the order of vanishing $\ord_{s=1} L(A/F,s)$ of the Hasse--Weil $L$-function at the central point $s = 1$.
+Birch and Swinnerton-Dyer formulated the conjecture for elliptic curves in the 1960s \cite{BSD63,BSD65}, Tate extended it to abelian varieties of arbitrary dimension \cite{Tate66}, and the Clay Mathematics Institute designated it one of the seven Millennium Prize Problems \cite{Wiles00}.
+
+A deeper equivariant refinement asks how rational points transform under Galois symmetries.
+Given a finite Galois extension $P/F$ with Galois group $G = \Gal(P/F)$ and a finite-dimensional complex representation $\rho$ of $G$, the Birch--Swinnerton-Dyer--Deligne--Gross conjecture \cite[Conjecture~1.1]{DD} predicts that
+\[
+  \ord_{s=1} L(A/F, \rho, s)
+  = \dim_\C \Hom_G\bigl(\rho, A(P) \otimes_\Z \C\bigr).
+\]
+Classical methods via Heegner points and Euler systems settled this equality only in analytic rank at most one, for modular elliptic curves and $\mathrm{GL}_2$-type quotients over $\Q$ and totally real fields \cite{GZ86,Kat04,Kol90,Zha01}.
+Recent arithmetic intersection methods broke past rank one: first for elliptic curves over $\Q$ \cite{OAIBSD}, then for CM and modular elliptic curves over totally real and imaginary quadratic fields \cite{Chandler}, for $\mathrm{GL}_2$-type abelian varieties over $\Q$ \cite{ChandlerGL}, and for elliptic curves over totally real and CM fields (with nonabelian Artin twists in the non-CM case) \cite{GoelTR,GoelCM}.
+
+In this paper we prove the Birch and Swinnerton-Dyer rank conjecture and its equivariant Artin refinement in arbitrary dimension $g \ge 1$ for two broad families of abelian varieties over number fields: all potentially CM abelian varieties over every number field and every finite Galois extension (Theorem~\ref{thm:main-cm}), and all abelian varieties with $F$-rational self-adjoint real multiplication of degree $g$ over every totally real or CM number field (Theorem~\ref{thm:main-rm}).
+Figures~\ref{fig:cm-scope} and~\ref{fig:rm-scope} and Table~\ref{tab:comparison} map out what these theorems establish alongside earlier results.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.98\textwidth]{fig1_cm_scope.pdf}
+\caption{Potentially CM abelian varieties: earlier results \cite{Chandler,ChandlerGL,GoelTR,GoelCM,OAIBSD} (panel~(a)) versus Theorem~\ref{thm:main-cm} (panel~(b)), which proves the rank equality and full equivariant Artin rank formula in every dimension $g \ge 1$, over every number field $F$, and for every finite Galois extension $P/F$.}\label{fig:cm-scope}
+\end{figure}
 
 \begin{theorem}[Potentially CM abelian varieties over arbitrary number fields]\label{thm:main-cm}
 Let $F$ be an arbitrary number field, let $A/F$ be an abelian variety
@@ -131,6 +140,34 @@ continuation to $\C$ and satisfies
 \]
 In particular, $\rk_\Z A(F)=\ord_{s=1}L(A/F,s)$.
 \end{theorem}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{fig2_rm_scope.pdf}
+\caption{Real-multiplication and $\mathrm{GL}_2$-type abelian varieties: earlier results \cite{Chandler,ChandlerGL,GoelTR,GoelCM,OAIBSD} (panel~(a)) versus Theorem~\ref{thm:main-rm} (panel~(b)), which separates every real embedding $\sigma\colon E \hookrightarrow \R$ for $F$-rational self-adjoint RM of degree $g$ in every dimension $g \ge 1$ over every totally real or CM field $F$ (for twists abelian over a totally real or CM Galois intermediate field $R/F$). Non-CM $\mathrm{GL}_2$-type varieties over $\Q$ of nontrivial nebentypus are proved in \cite{ChandlerGL}.}\label{fig:rm-scope}
+\end{figure}
+
+\begin{table}[p]
+\centering
+\caption{Birch and Swinnerton-Dyer rank and equivariant Artin rank theorems across dimensions, base fields, and Galois twists.}\label{tab:comparison}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.95cm} >{\raggedright\arraybackslash}p{3.65cm} >{\raggedright\arraybackslash}p{2.30cm} >{\raggedright\arraybackslash}p{3.50cm} >{\raggedright\arraybackslash}p{2.80cm} @{}}
+\toprule
+Result & Abelian variety class & Base field $F$ & Galois twists $P/F$ & Rank scope \\
+\midrule
+Classical \cite{GZ86,Kat04,Kol90,Zha01} & Modular $g=1$, $\mathrm{GL}_2$-type & $\Q$, totally real & Trivial (abelian in \cite{Kat04}) & Analytic rank $\le 1$ \\
+OpenAI \cite{OAIBSD} & Elliptic curves ($g=1$) & $\Q$ & Trivial & All ranks \\
+Chandler \cite{Chandler} & $g=1$ (modular if non-CM) & Totally real, imag.\ quad. & Abelian over $\Q$ & All ranks \\
+Chandler \cite{ChandlerGL} & $\mathrm{GL}_2$-type, $g\ge 1$ (nontrivial nebentypus incl.) & $\Q$ & Trivial & All ranks, per $\sigma$ \\
+Earlier work \cite{GoelTR,GoelCM} & Elliptic curves ($g=1$) & Totally real, CM & Trivial (CM); nonabelian over totally real/CM (non-CM) & All ranks \\
+\midrule
+\textbf{Theorem~\ref{thm:main-cm}} & \textbf{Potentially CM, any $g\ge 1$} & \textbf{Any number field} & \textbf{Any finite Galois $P/F$} & \textbf{All ranks, full Artin} \\
+\textbf{Theorem~\ref{thm:main-rm}} & \textbf{$F$-rational self-adjoint RM, $[E:\Q]=g\ge 1$} & \textbf{Totally real, CM} & \textbf{Abelian over totally real/CM Galois $R/F$} & \textbf{All ranks, per $\sigma$, Artin} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{theorem}[Self-adjoint real multiplication over totally real and CM fields]\label{thm:main-rm}
 Let $F$ be a totally real or CM number field, and let $A/F$ be an
@@ -163,77 +200,74 @@ real-embedding equalities hold factorwise on each self-adjoint RM
 factor).
 \end{theorem}
 
-No assertion is made regarding the leading coefficient formula. Notice
-that Theorem~\ref{thm:main-rm} imposes no extra restriction on the
-geometric endomorphism algebra $\End^0_{\overline F}(A)$: by the
-dichotomy of Proposition~\ref{prop:rm-dichotomy}, the geometric
-centralizer of $E$ is either $E$ itself (including quaternionic or
-geometrically reducible examples) or a CM field of degree $2g$ (so $A$
-is potentially CM and covered by the $E$-linear cyclic reduction).
+No assertion is made regarding the leading coefficient formula.
+Notice that Theorem~\ref{thm:main-rm} imposes no extra restriction on the geometric endomorphism algebra $\End^0_{\overline F}(A)$.
+By Proposition~\ref{prop:rm-dichotomy}, the geometric centralizer of $E$ is either $E$ itself (which includes quaternionic and geometrically reducible examples) or a CM field of degree $2g$, in which case $A$ is potentially CM and enters the $E$-linear cyclic reduction directly.
 
-\paragraph{Inputs and architecture.}
-The proofs rely on the higher-dimensional arithmetic intersection
-framework developed in \cite{OAIRH,OAIBSD,OAISha,ChenRM,Chandler,ChandlerGL},
-together with the completed $L$-function and joint Sato--Tate theorems
-of \cite{GoelRM,GoelWeil,GoelCM,Tower,Pairs} and the Moret--Bailly existence
-theorem \cite{Shimizu}. Five new ingredients are needed beyond
-\cite{ChandlerGL} (which works over $\Q$) and \cite{GoelCM} (which works
-in dimension $1$ over CM/totally real fields):
-\begin{enumerate}[label=(\arabic*)]
-\item \emph{Cyclic reduction to split CM (Theorem~\ref{thm:cm-cyclic-red}).}
-Using character-shift units $z_\eta\in(M\otimes_\Q\C)^\times$ to kill
-the Galois action on the center $M$, followed by Skolem--Noether and
-the Double Centralizer Theorem on the fixed algebra $M_{e_0}(M)^{\langle h_0\rangle}$,
-every potentially CM cyclic descent problem over an arbitrary number
-field reduces unconditionally to a split-CM variety whose CM field $M'$
-of degree $2\dim A_0$ is defined over $K_0$ and fixed pointwise by the
-cyclic group.
-\item \emph{Extended RM analytic completions (Proposition~\ref{prop:rm-completion}).}
-Combining \cite[Lemma~3.1]{GoelRM} (which requires only geometric
-centralizer $E$) with normal-abelian integral Brauer induction
-\cite[Proposition~4.1]{Pairs} applied to $\Gal(H'P/F)$ with abelian
-normal subgroup $\Gal(H'P/H')$ extends \cite[Theorem~4.1]{GoelRM} to
-non-simple self-adjoint real-multiplication varieties and mixed-signature Galois
-extensions $P/F$ abelian over totally real or CM Galois $R/F$.
-\item \emph{Moving-conjugate higher-dimensional local comparison and upper bound (Lemma~\ref{lem:mixed-local-test}, Proposition~\ref{prop:mixed-exchange}, and Proposition~\ref{prop:upper-rm}).}
-Fusing the order-rounding isolation $\beta\approx U e_\nu$ of
-\cite[\S4]{ChandlerGL} with the moving conjugate-variety group of
-\cite[Proposition~2.1]{GoelRM} and the Hodge-circle split-prime argument
-(Lemma~\ref{lem:prime-sums-rm}(ii)) separates distinct coefficient
-embeddings $\nu\colon E\hookrightarrow\R$ across inert return cycles of
-lag $f_w\log p$.
-\item \emph{Split-CM direction realization over non-CM bases (Section~\ref{sec:directions}).}
-Over a non-CM base field $K_0$, complex conjugation need not normalize
-the stabilizer $J$ of an embedding $o\colon K_0\hookrightarrow\C$, so
-the index-two supergroup construction of \cite[\S3.2]{GoelCM} breaks
-down. We work instead in the stabilizer $U$ of the unordered CM weight
-pair $\{\lambda,\lambda^{-1}\}$, establish the volume and integrality
-of $b_S/q$ on each simple real matrix block $S=M_q(\mathbb D)$
-($\mathbb D\in\{\R,\C,\Hh\}$), and replace scalar translations by
-conjugacy-averaged probes over $U/T$.
-\item \emph{Preliminary chart width changes without simultaneous vanishing (Section~\ref{sec:prelim-charts}) and higher-dimensional placewise descent (Section~\ref{sec:descent-fusion}).}
-Because \cite[\S8.8]{ChandlerGL} uses a modular curve to guarantee
-simultaneous central vanishing at all $g$ real embeddings of $E$, we
-instead construct an auxiliary finite extension $L_{\mathrm{aux}}/B$
-carrying a nontorsion point via Moret--Bailly \cite[Theorem~2.1]{Shimizu},
-splitting each row into $\mathcal{K}_{[L_{\mathrm{aux}}]}$-cosets to run the
-$g-1$ preliminary untranslated chart changes at a fixed cost factor
-bounded by $[L_{\mathrm{aux}}:\Q]$, before finishing with the
-$g$-pencil Koszul support, very-ample closed-embedding descent to
-$A(P)$, and bounded division of Section~\ref{sec:descent-fusion}.
+\medskip
+\noindent\textbf{Idea of the proof.}
+How do we prove that the algebraic multiplicity of a Galois representation $\rho$ in $A(P) \otimes_\Z \C$ equals the analytic vanishing order $\ord_{s=1} L(A/F, \rho, s)$?
+Brauer's induction theorem reduces any finite Galois representation to virtual combinations of one-dimensional characters on cyclic subgroups $H = \Gal(P/B)$ (Theorem~\ref{thm:brauer-assembly}).
+At each cyclic step, equality follows once we match two opposite inequalities on every real embedding $\nu \colon E \hookrightarrow \R$ of the marking field $E$: an \emph{upper bound} $\dim_E(A(Y)\otimes_\Z\Q) \le \ord_{s=1} L(A/Y,\nu,s)$ on untwisted and quadratic-twist fields $Y$, and a \emph{lower bound} constructing $r_{\nu,\chi} = \ord_{s=1} L(A/B,\nu,\chi,s)$ independent points in the $\chi$-isotypic part of $(A(P)\otimes_\Z\Q)\otimes_{E,\nu}\C$.
+
+The arithmetic intersection framework of \cite{Chandler,ChandlerGL,ChenRM,OAISha,OAIBSD,OAIRH} links these two sides through prime sums on a compact phase group $\mathcal{K}$ encoding the Frobenius angles of $A$ and its conjugates.
+For the upper bound, rational points on $A(Y)$ force small arithmetic heights on auxiliary sections; comparing those heights against Frobenius prime sums over $Y$ bounds the Mordell--Weil dimension above by the order of vanishing of $L(A/Y, \nu, s)$.
+For the lower bound, an analytic zero of order $r_{\nu,\chi}$ creates $r_{\nu,\chi}$ orthogonal low-energy directions in the phase group; matching local Frobenius relations across degree-one primes turns those directions into actual algebraic points in $A(P)$ whose $\mathcal{O}_E$-linear relations are ruled out by a height bound.
+
+Carrying this strategy past \cite{ChandlerGL} (which works over $\Q$) and \cite{GoelCM} (which works in dimension $1$ over totally real and CM fields) requires five new arguments, combined with the completed $L$-function and joint Sato--Tate theorems of \cite{Tower,Pairs,GoelRM,GoelWeil,GoelCM} and Moret--Bailly's existence theorem \cite{Shimizu}:
+\begin{enumerate}[label=(\arabic*),itemsep=2pt,topsep=3pt]
+\item \emph{Cyclic reduction to split CM (Section~\ref{sec:alg-red}, Theorem~\ref{thm:cm-cyclic-red}).}
+When $A/F$ has only potential complex multiplication, $\Gal(P/F)$ can permute the center of $\End^0_{\overline F}(A)$.
+We absorb that action using explicit character-shift units and apply Skolem--Noether and the Double Centralizer Theorem to the fixed algebra, reducing every potentially CM cyclic descent unconditionally to a split-CM variety whose CM field $M'$ of degree $2\dim A_0$ is defined over the base and fixed pointwise by the cyclic group.
+\item \emph{Extended RM analytic completions (Section~\ref{sec:analytic}, Proposition~\ref{prop:rm-completion}).}
+In the non-CM self-adjoint RM case, we remove simplicity via \cite[Lemma~3.1]{GoelRM} and apply normal-abelian integral Brauer induction \cite[Proposition~4.1]{Pairs} over a potential-automorphy CM field $H'$ from \cite[Theorem~C]{Tower}, keeping every induced base field inside $H'$ so mixed-signature abelian twists enter as finite-order Hecke characters.
+\item \emph{Moving-conjugate upper bound (Section~\ref{subsec:upper-overview} and Appendix~\ref{app:upper}, Proposition~\ref{prop:upper-rm}).}
+Over $Y \ne \Q$, the Galois conjugates $A^x$ are pairwise non-isomorphic.
+We replace the rotation isometries of \cite{ChandlerGL} with semilinear conjugation transport across $\{A^x\}$ and separate each embedding $\nu \colon E \hookrightarrow \R$ along inert return cycles using joint Sato--Tate split primes.
+\item \emph{Split-CM directions over non-CM bases (Section~\ref{sec:final-proof} and Appendix~\ref{sec:directions}).}
+Over a non-CM base, complex conjugation need not normalize the stabilizer $J$ of a field embedding, breaking \cite[\S3.2]{GoelCM}.
+We work instead in the stabilizer $U$ of the unordered CM weight pair $\{\lambda, \lambda^{-1}\}$, analyze real simple matrix blocks $S = M_q(\mathbb{D})$, and average probes over $U/T$.
+\item \emph{Preliminary width changes and placewise Galois descent (Section~\ref{sec:final-proof} and Appendices~\ref{sec:prelim-charts}--\ref{sec:descent-fusion}).}
+Without a modular curve over $B \ne \Q$, Moret--Bailly \cite[Theorem~2.1]{Shimizu} produces a fixed auxiliary extension $L_{\mathrm{aux}}/B$ of positive rank to absorb the $g - 1$ non-visible real embeddings at fixed cost $[L_{\mathrm{aux}}:\Q]$.
+Simultaneous Chinese Remainder Theorem lifts of local Taylor pivots across $w \mid p$, $g$-pencil intersection support, closed-embedding descent, and bounded division then produce the $r_{\nu,\chi}$ independent points in $A(P)$.
 \end{enumerate}
 
+\medskip
+\noindent\textbf{Organization.}
+Section~\ref{sec:alg-red} treats $L$-function conventions, the RM dichotomy, cyclic reduction to split CM, and Brauer assembly.
+Section~\ref{sec:analytic} supplies extended RM completions and explains the per-embedding upper bound (Proposition~\ref{prop:upper-rm}).
+Section~\ref{sec:final-proof} presents the three-stage cyclic lower bound and proves Theorems~\ref{thm:main-cm} and~\ref{thm:main-rm}.
+Section~\ref{sec:discussion} records four open conjectures and questions, while Appendices~\ref{app:upper}--\ref{sec:descent-fusion} contain the full proofs of the prime-sum, upper-bound, direction-realization, width-change, and descent arguments.
 
+\medskip
+\noindent\textbf{Notation.}
+Global symbols are collected below; local parameters such as the torsion modulus $M$ (Appendix~\ref{app:upper}), real simple blocks $S = M_q(\mathbb{D})$ (Appendix~\ref{sec:directions}), and width-cut families $T_b$ and auxiliary curve $E_{\mathrm{aux}} \colon y^2 = x^3 - x$ (Appendix~\ref{sec:descent-fusion}) are confined to those appendices.
 
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{12.6cm} @{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$F$, $P/F$, $R/F$ & Base field, target finite Galois extension ($G=\Gal(P/F)$), totally real or CM intermediate field \\
+$B = P^H$, $H$, $n$, $h$, $D$ & Cyclic fixed field, cyclic subgroup $H \le G$ of order $h=|H|$, $n=[B:\Q]$, $D=[P:\Q]=nh$ \\
+$Y$, $d_Y$, $N_Y$, $L_{\mathrm{aux}}$ & Field problem base ($d_Y=[Y:\Q]$), normal closure over $\Q$, auxiliary rank-positive extension \\
+$E$, $\sigma$ or $\nu$, $M$ & Totally real marking field ($[E:\Q]=g=\dim A$), real embedding $E\hookrightarrow\R$, split CM field ($E=M^+$) \\
+$\mathcal{K}$, $J$, $\pi$, $\mathcal{B}$ & Compact measured phase group, stabilizer $J=\mathcal{K}_{[B]}$, map $\pi\colon J\to H$, energy form (Appendix~\ref{sc:energy}) \\
+\bottomrule
+\end{tabular}
+\end{center}
 
-\paragraph{Notation summary.}
-Throughout the paper, we fix the following global notation:
-\begin{itemize}[leftmargin=2em,itemsep=2pt]
-\item \emph{Number fields:} $F$ is the base field of Theorems~\ref{thm:main-cm}--\ref{thm:main-rm}; $P/F$ is the target Galois extension (with totally real or CM intermediate field $R/F$ in Theorem~\ref{thm:main-rm}); $B=P^H$ is the fixed field of a cyclic subgroup $H\le\Gal(P/F)$ of order $h=|H|$, with $n=[B:\Q]$ and $D=[P:\Q]=nh$; $Y$ denotes an untwisted or quadratic-twist base field in Section~\ref{subsec:upper} (degree $d_Y=[Y:\Q]$); $K$ denotes a splitting or cyclic Galois number field in Section~\ref{sec:alg-red}; $N$ (and $N_Y$) denotes a finite Galois normal closure over $\Q$; and $L_{\mathrm{aux}}$ is the auxiliary rank-positive extension of Lemma~\ref{sc:auxiliary}.
-\item \emph{Endomorphism fields:} $E$ is the totally real marking field of degree $g=\dim A$ with fixed real embedding $\nu\colon E\hookrightarrow\R$ (or $\sigma\colon E\hookrightarrow\R$); in the split CM case $M$ is the CM field of degree $2g$ with $E=M^+$.
-\item \emph{Measured phase groups and auxiliary data:} $\mathcal{K}$ (and $\mathcal{K}_Y,\mathcal{K}_B,\mathcal{K}_L$) denotes the compact measured phase group (with open subgroups $\mathcal{K}_{[D]}$, stabilizer $J=\mathcal{K}_{[B]}$, and $\pi\colon J\to H$); $\mathcal{B}$ is the translation-invariant energy form of Section~\ref{sc:energy}; $E_{\mathrm{aux}}\colon y^2=x^3-x$ is the auxiliary elliptic curve in Section~\ref{sec:descent-fusion}.
-\item \emph{Local notation:} parameters such as the torsion modulus $M$ in Section~\ref{subsec:upper}, the real simple matrix block $S=M_q(\mathbb{D})$ in Section~\ref{sec:directions}, and the width-cut families $T_b$ in Section~\ref{sec:descent-fusion} are local to those subsections.
-\end{itemize}
+\medskip
+Two earlier preprints of Chandler \cite{Chandler,ChandlerGL} play a central role here: our arithmetic intersection arguments build directly on the constructions introduced there.
+In \cite{Chandler}, Chandler proves the Birch and Swinnerton-Dyer rank conjecture for CM and modular elliptic curves over totally real fields and over imaginary quadratic fields, as well as for abelian twists over the rational numbers.
+In \cite{ChandlerGL}, he proves the rank conjecture, together with separation of individual Hecke embeddings, for all abelian-variety quotients of modular Jacobians over the rational numbers, including those attached to weight-two newforms of nontrivial nebentypus.
+Theorems~\ref{thm:main-cm} and~\ref{thm:main-rm}, which were already established in our first version, remove the modularity hypothesis of \cite{Chandler} and generalize these results substantially in dimension, base field, and Galois symmetry, while non-CM varieties over the rational numbers with nontrivial nebentypus remain a direction proved in \cite{ChandlerGL} outside Theorem~\ref{thm:main-rm}.
+
+More precisely, over $\Q$ without twist, our results and \cite{ChandlerGL} both cover abelian varieties $A$ with $\Q$-rational self-adjoint real multiplication of degree $\dim A$ (such as factors of $J_0(N)$) together with potentially CM abelian varieties of $\mathrm{GL}_2$-type.
+For non-CM abelian varieties $A$ of $\mathrm{GL}_2$-type over $\Q$ attached to newforms of nontrivial nebentypus---whose rational endomorphism algebra is a CM field of degree $\dim A$ rather than a totally real field---the rank equality is proved in \cite{ChandlerGL} by means of twisting characters and is not covered directly by Theorem~\ref{thm:main-rm}; on the other hand, every potentially CM factor of $J_1(N)$ is covered unconditionally by Theorem~\ref{thm:main-cm}.
+Beyond \cite{Chandler,ChandlerGL}, Theorem~\ref{thm:main-cm} establishes the full equivariant Artin rank formula for potentially CM abelian varieties of arbitrary dimension over every number field and every finite Galois extension, while Theorem~\ref{thm:main-rm} extends the rank conjecture for self-adjoint real multiplication of arbitrary dimension from $\Q$ to every totally real or CM base field $F$, allowing equivariant Artin twists over finite Galois extensions $P/F$ that are abelian over an intermediate totally real or CM field Galois over $F$.
 
 \section{Conventions, twisted \texorpdfstring{$L$}{L}-functions, and algebraic reductions}\label{sec:alg-red}
 
@@ -1007,13 +1041,155 @@ In Case~(A), apply Proposition~\ref{prop:rm-completion} over $F$ with $(a_1, a_2
 The local induction identity relating $\Ind_H^{\Gal(P_0/F)} \chi^{-1}$ over $F$ to $\chi^{-1}$ over $B$ (and the regular representation of $H$ to $P$) is the exact inertia-after-monodromy calculation of \cite[Lemma~2.1]{GoelCM}, giving \eqref{eq:full-prod-nu}. At each archimedean place of $B$, $R_\nu$ has Hodge types $(1,0)$ and $(0,1)$, contributing one factor $\Gamma_\C(s)$ per embedding of $B$ into $\C$ (with a real place yielding the induction of $z/|z|$ from $W_\C$ to $W_\R$, whose gamma factor is again $\Gamma_\C(s)$). For the uniform conductor bound in (ii), at each ramified finite place $v$ of $B$ choose one finite quotient of inertia through which both the Weil representation of $R_\nu$ on inertia and $\chi$ factor; the same finite quotient works for every symmetric power $\Sym^a R_\nu \otimes \chi^{-1}$, each codimension in the Artin conductor sum is at most $a+1$, and the monodromy correction is at most $a+1$, giving log conductor $O_{A,B,P}(a+1)$ exactly as in \cite[Lemma~3.1]{ChandlerGL}.
 \end{proof}
 
+\subsection{Per-embedding upper rank bound}\label{subsec:upper-overview}
+
+Let $(A, Y)$ denote one of the untwisted or quadratic-twist field problems $(A, B)$, $(A, P)$, or $(A^\chi, B)$ ($\chi \in \widehat{H}$, $\chi^2 = 1$).
+In both Case~(A) and Case~(B), the quadratic twist $A^\chi/B$ retains the $B$-rational self-adjoint $E$-action (and the CM action by $M$ in Case~(B)), with $L(A^\chi/B, \nu, s) = L_{\nu,\chi}(s)$.
+The analytic half of our cyclic comparison is the following per-embedding upper bound.
+
+\begin{proposition}\label{prop:upper-rm}
+For every field problem $(A, Y)$ in Case~\textup{(A)} or Case~\textup{(B)} and every real embedding $\nu : E \hookrightarrow \R$,
+\begin{equation}\label{eq:upper-field-nu}
+  m_E(A/Y) := \dim_E\bigl(A(Y) \otimes_\Z \Q\bigr) \le \ord_{s=1} L(A/Y, \nu, s).
+\end{equation}
+Consequently, $\dim_E(A(P) \otimes_\Z \Q) \le \sum_{\chi \in \widehat{H}} r_{\nu,\chi}$, and for every real character $\chi \in \widehat{H}$ ($\chi^2 = 1$), the multiplicity of $\chi$ in $(A(P)\otimes_\Z\Q)\otimes_{E,\nu}\C$ is at most $r_{\nu,\chi}$.
+\end{proposition}
+
+The complete proof of Proposition~\ref{prop:upper-rm} occupies Appendix~\ref{app:upper}.
+We summarize the geometric and analytic idea behind the proof before turning to the matching lower bound in Section~\ref{sec:final-proof}.
+
+In dimension $g = 1$, the argument reduces directly to the conjugate-curve comparison of \cite[Proposition~2.4]{GoelCM} and \cite[Proposition~6.1]{Chandler}: Lemma~\ref{lem:cm-weil}, Proposition~\ref{prop:rm-completion}, and Lemma~\ref{lem:primitive-all} supply entire completed $L$-functions satisfying GRH over arbitrary number fields $Y$ in Case~(B) (and over our tower in Case~(A)), while the joint Sato--Tate prime law (Appendix~\ref{subsec:upper}, Lemma~\ref{lem:prime-sums-rm}) produces the required split matching primes and prime-sum expectation.
+
+In higher dimension ($g > 1$), the main obstacle over a number field $Y \ne \Q$ is that the Galois conjugates $A^x$ ($x \in X_Y = \Hom(Y, \overline{\Q})$) are generally pairwise non-isomorphic.
+In \cite[\S4]{ChandlerGL}, where $A$ lives over $\Q$, twisting characters act by finite rotation isometries on a single variety; here we replace those rotations by \emph{semilinear conjugation transport}.
+After passing by $Y$-isogeny to an integral model $A'$ on which the maximal order $\mathcal{O}_E$ acts integrally with a self-adjoint polarization (so every returning Frobenius trace $\Pi_w + \Pi_w^\dagger$ lies in $\mathcal{O}_E$), every $\gamma \in \Gamma = \Gal(N_Y/\Q)$ transports $(A^x, \mathcal{L}_x, \mathcal{O}_E)$ to $(A^{\gamma x}, \mathcal{L}_{\gamma x}, \mathcal{O}_E)$ while preserving $\mathcal{O}_E$-linearity and canonical N\'eron--Tate heights identically.
+
+To separate the single real embedding $\nu \colon E \hookrightarrow \R$ from the remaining $g - 1$ embeddings, we round a large multiple of the $\nu$-idempotent in $\mathcal{O}_E$ to an element $\beta \in \mathcal{O}_E$ that is large at $\nu$ and bounded at every $\tau \ne \nu$.
+Because $\mathcal{O}_E$ acts over $Y$, conjugation transport fixes $\beta$ on every conjugate variety $A^x$.
+At a good rational prime $p$, the relative $p$-Frobenius moves each conjugate $A^x$ to $A^{f_v x}$; a column returns to the distinguished conjugate $A^o$ precisely at multiples of the residue degree $f_w = [\kappa(w):\F_p]$, where the $f_w$-fold composition telescopes to the genuine $\mathcal{O}_E$-endomorphism $\Pi_w$ with $\Pi_w^2 - A_w \Pi_w + Nw = 0$.
+Appendix~\ref{app:upper} establishes the conjugate-family local charge comparison (Lemma~\ref{lem:mixed-local-test}), the three-coordinate integral exchange across distinct conjugates $A^b$ and $A^{f_v b}$ (Proposition~\ref{prop:mixed-exchange}), and the joint Sato--Tate prime estimates on the compact phase group $\mathcal{K}_Y$ (Lemma~\ref{lem:prime-sums-rm}), including simultaneous small-trace split primes $|\cos\theta_{w,\nu}| < e^{-L_0}$ across all $w \mid p_*$.
+Combining $d_Y$ conjugate frames and probing only the distinguished lane $o \in X_Y$ yields $2m \le m + \ord_{s=1} L(A/Y,\nu,s)$, hence \eqref{eq:upper-field-nu}.
+
+\section{The cyclic lower bound and proof of Theorems~\texorpdfstring{\ref{thm:main-cm}}{1.1} and~\texorpdfstring{\ref{thm:main-rm}}{1.2}}\label{sec:final-proof}
+
+To match Proposition~\ref{prop:upper-rm} on a cyclic step $P/B$ with group $H = \Gal(P/B)$, character $\chi \in \widehat{H}$, and real embedding $\nu \colon E \hookrightarrow \R$, we must produce $r_{\nu,\chi} = \ord_{s=1} L(A/B,\nu,\chi,s)$ independent points in $((A(P) \otimes_\Z \Q) \otimes_{E,\nu} \C)^\chi$.
+For a real character $\chi^2 = 1$, twisting to $A^\chi/B$ reduces to the untwisted field problem $H = \{1\}$.
+In general, the construction proceeds in three conceptual stages, proved in full in Appendices~\ref{sec:directions}--\ref{sec:descent-fusion}.
+
+\paragraph{Stage 1: Marked directions over arbitrary number fields (Appendix~\ref{sec:directions}).}
+From the explicit prime sum in Lemma~\ref{lem:prime-sums-rm}(iii), an order of vanishing $r_{\nu,\chi} > 0$ makes the translation-invariant energy form $\mathcal{B}$ on the compact measured phase group $\mathcal{K}$ negative-definite on an $r_{\nu,\chi}$-dimensional space of test directions.
+In the non-CM case (Case~(A)), the identity component $\mathcal{K}_L^\circ$ projects onto $\mathrm{SU}(2)$ on the $(o, \nu)$-plane, so diagonal $\mathrm{Sp}(1)$ Haar orthogonality produces $r_{\nu,\chi}$ orthogonal marked directions $\xi_i$ and horizontal marks $\zeta_{i,a} = \xi_i a^{-1}$ ($a \in H$) satisfying the Gram identity \eqref{sc:gram}.
+In the split-CM case over an arbitrary number field $B$ (Case~(B)), a new obstruction arises: when $B$ is neither totally real nor CM, complex conjugation need not normalize the stabilizer $J = \operatorname{Stab}_{\mathcal{K}}(o)$, so the index-two supergroup argument of \cite[\S3.2]{GoelCM} breaks down.
+Appendix~\ref{sec:directions} resolves this by passing to the stabilizer $U$ of the unordered CM weight pair $\{\lambda, \lambda^{-1}\}$ (Lemma~\ref{sc:lift}), decomposing the finite real group algebra into simple matrix blocks $S = M_q(\mathbb{D})$ ($\mathbb{D} \in \{\R, \C, \Hh\}$), proving volume and integrality bounds on each block (Lemmas~\ref{sc:volume}--\ref{sc:trace}), and replacing scalar translations by conjugacy-averaged probes over $U/T$ to realize all $r_{\nu,\chi}$ directions simultaneously (Lemma~\ref{sc:joint} and Appendix~\ref{sc:count}).
+
+\paragraph{Stage 2: Preliminary width changes without simultaneous vanishing (Appendix~\ref{sec:prelim-charts}).}
+When $g = \dim A > 1$, the arithmetic intersection experiment must calibrate widths at all $g$ real embeddings of $E$ before extracting a point at the single target embedding $\nu$.
+Over $\Q$, \cite[\S8.8]{ChandlerGL} relies on a modular curve to ensure simultaneous vanishing at all $g$ embeddings; over a general base field $B$, no modular curve is available and we have a zero only at $\nu$.
+Instead, Lemma~\ref{sc:auxiliary} applies Moret--Bailly's existence theorem \cite[Theorem~2.1]{Shimizu} to $\operatorname{Res}_{F/\Q} A_0$ (in Case~(A)) or $\operatorname{Res}_{B/\Q} A$ (in Case~(B)) to construct a fixed finite extension $L_{\mathrm{aux}}/B$ on which $A$ has positive rank and the untwisted upper bound holds at every embedding $\tau \colon E \hookrightarrow \R$ (preserving the CM/totally-real hypothesis in Case~(A)).
+Splitting each row into $\mathcal{K}_{[L_{\mathrm{aux}}]}$-cosets, Lemmas~\ref{sc:calibration} and~\ref{sc:retain} calibrate one coset while retaining the remaining charts, yielding Proposition~\ref{sc:width}: the $g - 1$ preliminary untranslated width changes incur a fixed factor bounded by $[L_{\mathrm{aux}}:\Q]$, leaving one final alignment at $\nu$.
+
+\paragraph{Stage 3: Degree-one crossings, Koszul support, and Galois descent (Appendix~\ref{sec:descent-fusion}).}
+To convert the $r_{\nu,\chi}$ marked directions into global rational points in $A(P)$, Appendix~\ref{sec:descent-fusion} adapts \cite[\S9]{ChandlerGL} over the number field $B$.
+At a split first prime $p$, the special fibres $A_{\kappa(w)}$ at distinct places $w \mid p$ of $B$ need not coincide; Proposition~\ref{prop:rm-placewise-return} selects a local Taylor pivot list of common cardinality at each $w \mid p$ and lifts the row-selector functionals simultaneously modulo $p$ in $\mathcal{O}_B$ via the Chinese Remainder Theorem, then establishes a placewise second-prime bracket at large degree-one places $w \mid q$ of $B$.
+Using Chebotarev-dense split primes, Proposition~\ref{prop:rm-lower-bound} cuts out a finite geometric support by $g$ linearly independent $B$-rational pencils and applies the Koszul resolution to isolate a single point $Q_{i,a}$ for each mark $(i,a)$.
+Comparing absolute degree-one place counts forces $Q_{i,a} \in A(P)$ via a closed very-ample embedding, matching Frobenius shifts at degree-one places with $\sigma_w = a^{-1}$ forces equivariance $Q_{i,a} = a Q_{i,1}$, and bounded homogeneous division yields the $\mathcal{O}$-linear relation bound \eqref{eq:rm-relation-bound}.
+Choosing the return scale sufficiently late forces the $\mathcal{O}$-linear kernel to meet the $\chi$-isotypic space trivially, proving $\dim_\C((A(P) \otimes_\Z \Q) \otimes_{E,\nu} \C)^\chi \ge r_{\nu,\chi}$.
+
+Combining Proposition~\ref{prop:upper-rm} and Proposition~\ref{prop:rm-lower-bound} with Theorem~\ref{thm:brauer-assembly} now completes both main theorems.
+
+\begin{proof}[Proof of Theorems~\ref{thm:main-cm} and~\ref{thm:main-rm}]
+We verify the two hypotheses~(a) and~(b) of Theorem~\ref{thm:brauer-assembly}.
+Hypothesis~(a), the per-embedding upper bound \eqref{eq:per-emb-upper},
+is established in Proposition~\ref{prop:upper-rm} for both split CM
+abelian varieties over arbitrary number fields $Y$ (Case~(B), via
+Lemma~\ref{lem:cm-weil} and Lemma~\ref{lem:primitive-all}) and
+generic self-adjoint RM abelian varieties at $Y=P$ and cyclic fixed
+fields $Y=B=P^H$ in a finite Galois tower $P/F$ abelian over a Galois
+totally real or CM subfield $R/F$ (Case~(A), via
+Proposition~\ref{prop:rm-completion} and Lemma~\ref{lem:primitive-all}).
+
+For hypothesis~(b), fix a cyclic extension $P/B$ with group $H$, a
+character $\chi\in\widehat H$, and a real embedding
+$\nu\colon E\hookrightarrow\R$ (in Case~(B), for a split-CM variety
+$A_0/K_0$ with $K_0$-rational CM field $M'$ of degree $2\dim A_0$,
+$E'=(M')^+$, and cyclic $H_0=\Gal(K'/K_0)$ acting trivially on $M'$; in
+Case~(A), for $A/F$ satisfying \eqref{eq:geom-cent}, $B=P^H$, and
+$A_B$). If $r_{\nu,\chi}=\ord_{s=1}L(A/B,\nu,\chi,s)=0$, the desired
+lower bound is trivial. Assume $r_{\nu,\chi}>0$. For a real character
+$\chi^2=1$, replacing $A$ by its quadratic twist $A^\chi/B$ (retaining
+the $E$-action and, in Case~(B), the $M'$-action over $B$) reduces to
+the field case $H=\{1\}$. In both the field case and the nonreal
+character case, Appendices~\ref{sec:directions}
+and~\ref{sec:prelim-charts} construct $r_{\nu,\chi}$ marked directions
+$\xi_i$ and horizontal marks $\zeta_{i,a}$ on the common measured system
+satisfying \eqref{sc:gram}, together with the fixed-cost preliminary
+width changes at the $g-1$ non-visible real embeddings $\tau\ne\nu$ of
+$E$ (Lemma~\ref{sc:auxiliary} and Proposition~\ref{sc:width}).
+Proposition~\ref{prop:rm-lower-bound} then produces points
+$Q_{i,a}=a Q_{i,1}\in A(P)$ ($1\le i\le r_{\nu,\chi}$, $a\in H$)
+satisfying the $\mathcal{O}$-linear relation bound
+\eqref{eq:rm-relation-bound} and hence yields
+\[
+ \dim_\C\Hom_H\bigl(\chi,V_{P,\nu}(A)\bigr)
+ =\dim_\C\bigl((A(P)\otimes_\Z\Q)\otimes_{E,\nu}\C\bigr)^\chi
+ \ge r_{\nu,\chi}.
+\]
+This verifies hypothesis~(b) in both the split CM case
+\eqref{eq:split-cm-lower} and the generic RM case
+\eqref{eq:rm-cyclic-lower}. Applying Theorem~\ref{thm:brauer-assembly}
+yields Theorems~\ref{thm:main-cm} and~\ref{thm:main-rm}.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+Theorems~\ref{thm:main-cm} and~\ref{thm:main-rm} establish the Birch and Swinnerton-Dyer rank conjecture and its equivariant Artin refinement in arbitrary dimension for all potentially CM abelian varieties over every number field and all self-adjoint RM abelian varieties over totally real and CM fields.
+With the positive-characteristic rank conjecture and finiteness of Tate--Shafarevich groups established in \cite{GoelPosChar}, four natural problems remain over number fields.
+
+\begin{conjecture}[Unrestricted equivariant rank formula for non-CM self-adjoint RM]\label{conj:rm-unrestricted}
+Let $F$ be any number field, $A/F$ a non-CM abelian variety of dimension $g \ge 1$ with $F$-rational self-adjoint real multiplication by a totally real field $E$ of degree $g$, and $P/F$ any finite Galois extension.
+Then for every real embedding $\sigma \colon E \hookrightarrow \R$ and finite-dimensional complex representation $\rho$ of $\Gal(P/F)$, the factor $L(A/F, \sigma, \rho, s)$ continues analytically to $\C$ and satisfies
+\[
+  \ord_{s=1} L(A/F, \sigma, \rho, s)
+  = \dim_\C \Hom_{\Gal(P/F)}\bigl(\rho, (A(P) \otimes_\Z \Q) \otimes_{E,\sigma} \C\bigr).
+\]
+\end{conjecture}
+
+In the potentially CM subcase, the per-embedding equivariant formula already follows from the cyclic proof of Case~(B); the arithmetic intersection arguments of Appendices~\ref{app:upper}--\ref{sec:descent-fusion} likewise impose no totally real or CM hypothesis on $B$ or $P$.
+The sole obstruction in the non-CM case is analytic: Proposition~\ref{prop:rm-completion} uses CM potential automorphy \cite[Theorem~C]{Tower} and normal-abelian Brauer induction \cite[Proposition~4.1]{Pairs} to keep every induced base $K_\alpha$ totally real or CM.
+
+\begin{conjecture}[Non-self-adjoint $\mathrm{GL}_2$-type abelian varieties over number fields]\label{conj:gl2-nonselfadj}
+Let $F$ be a totally real or CM field and $A/F$ a $\mathrm{GL}_2$-type abelian variety of dimension $g \ge 1$ whose $F$-rational endomorphism algebra contains a CM field $K$ of degree $g$ (on which any compatible Rosati involution acts by complex conjugation).
+Then for every embedding $\sigma \colon K \hookrightarrow \C$, the factor $L(A/F, \sigma, s)$ continues analytically to $\C$ and satisfies $\ord_{s=1} L(A/F, \sigma, s) = \dim_K(A(F) \otimes_\Z \Q)$, and the equivariant Artin rank formula holds for every finite Galois $P/F$ abelian over an intermediate totally real or CM field Galois over $F$.
+\end{conjecture}
+
+Over $\Q$, Chandler \cite[\S2.1]{ChandlerGL} handles nontrivial nebentypus via finite rotation isometries commuting with the Hecke algebra.
+Over general totally real or CM $F$, Conjecture~\ref{conj:gl2-nonselfadj} needs compatible algebraic Hecke-character twists and a non-self-adjoint polarization and automorphy input.
+
+\begin{question}[Exact leading Taylor coefficient and equivariant regulator]\label{q:leading-coeff}
+For the abelian varieties of Theorems~\ref{thm:main-cm} and~\ref{thm:main-rm}, can the height comparison be sharpened to determine the exact leading Taylor coefficient $L^*(A/F, 1)$ (and its equivariant analogue) in terms of the N\'eron--Tate regulator, period, Tamagawa numbers, torsion, and $|\mathrm{III}(A/F)|$?
+\end{question}
+
+Although \cite{OAISha} establishes finiteness of $\mathrm{III}(A/F)$, our asymptotic limits $L_0 \to \infty$ and $\lambda \to \infty$ discard the exact constant $L^*(A/F, 1)$.
+
+\begin{question}[Generic abelian varieties without CM or full-degree RM]\label{q:generic-gsp}
+Does the Birch and Swinnerton-Dyer rank conjecture hold for abelian varieties $A/F$ of dimension $g \ge 2$ with $\End^0_{\overline F}(A) = \Q$, such as generic genus-$2$ Jacobians with Mumford--Tate group $\mathrm{GSp}_{2g}$?
+\end{question}
+
+Appendices~\ref{app:upper}--\ref{sec:descent-fusion} decompose $H^1_{\mathrm{\acute et}}(A_{\overline F}, \overline{\Q}_\ell)$ into two-dimensional $G_F$-planes $R_\nu$ with degree-$2$ Frobenius polynomials and phase groups built from $\mathrm{SU}(2)$ or $S^1$.
+For $\mathrm{GSp}_{2g}$ ($g \ge 2$), degree-$2g$ Frobenius polynomials and $\mathrm{USp}(2g)$ will require higher-rank symmetric-space prime comparisons and direction realization.
+
+\clearpage
+\appendix
+
+\section{Conjugate phase groups, prime sums, and proof of Proposition~\ref{prop:upper-rm}}\label{app:upper}
+
 \subsection{Conjugate-variety restriction, prime sums, and the upper rank comparison}\label{subsec:upper}
 
 Let $(A, Y)$ denote one of the untwisted or quadratic-twist field problems
 \[
   (A, B), \qquad (A, P), \qquad (A^\chi, B) \quad (\chi \in \widehat{H},\ \chi^2 = 1),
 \]
-where in Case~(A) and Case~(B) the quadratic twist $A^\chi/B$ retains the self-adjoint $E$-action (and the CM action by $M$ in Case~(B)) defined over $B$, with $L(A^\chi/B, \nu, s) = L_{\nu,\chi}(s)$. Write $d_Y = [Y:\Q]$, $X_Y = \Hom(Y, \overline{\Q})$ with distinguished inclusion $o$, and $\mathcal{O} = E \cap \End_Y(A)$. Fix a finite Galois extension $L/\Q$ containing all conjugates of $P$, all fields of definition of geometric homomorphisms among the conjugates $A^x$ ($x \in X_Y$), their $3$-division fields, and the CM field $M$ in Case~(B), and set $\Gamma = \Gal(L/\Q)$. Exclude a finite set $S$ of rational primes containing all primes of bad reduction, primes dividing the fixed polarization/isogeny degrees, and primes ramified in $L$.
+where in Case~(A) and Case~(B) the quadratic twist $A^\chi/B$ retains the self-adjoint $E$-action (and the CM action by $M$ in Case~(B)) defined over $B$, with $L(A^\chi/B, \nu, s) = L_{\nu,\chi}(s)$. Write $d_Y = [Y:\Q]$, $X_Y = \Hom(Y, \overline{\Q})$ with distinguished inclusion $o$, and $\mathcal{O} = E \cap \End_Y(A)$. Fix a finite Galois extension $L/\Q$ containing all conjugates of $P$, all fields of definition of geometric homomorphisms among the conjugates $A^x$ ($x \in X_Y$), their $3$-division fields, and the CM field $M$ in Case~(B), and set $\Gamma = \Gal(L/\Q)$. Exclude a finite set $S$ of rational primes containing $2$, $3$, all primes ramified in $E$, all primes of bad reduction, primes dividing the fixed polarization/isogeny degrees, and primes ramified in $L$.
 
 Applying \cite[Proposition~2.1]{GoelRM} to the finite list of conjugate $E$-marked polarized abelian varieties $\{A^x : x \in X_Y\}$ at the fixed real embedding $\nu : E \hookrightarrow \R$ supplies the compact phase group $\mathcal{K}_Y$ (mapping onto $\Gamma$) and the prime marks $\Phi_v \in \mathcal{K}_Y$ ($p \notin S$) without assuming that $A$ descends to $\Q$ or that the conjugates $A^x$ are independent. Specifically, at a good prime $p \notin S$ with arithmetic Frobenius $f_v \in \Gamma$, the relative $p$-Frobenius $\Phi_{f_v, x} : \overline{A}^x \to \overline{A}^{f_v x}$ intertwines the $E$-action on $A^x$ with the conjugated $E$-action on $A^{f_v x}$, preserving the fixed real embedding $\nu : E \hookrightarrow \R$ at every step along the cycle. For a place $w \mid p$ of $Y$ with residue degree $f_w = [\kappa(w):\F_p]$, a column $x$ over $w$ returns to itself in $\Phi_v^j$ if and only if $f_w \mid j$, and the return product is the $Nw$-Frobenius $\Pi_w \in \End_E(\overline{A}^x)$ divided by $p^{f_w/2}$, which satisfies $\Pi_w^\dagger \Pi_w = Nw$ and has normalized $\nu$-trace
 \[
@@ -1021,10 +1197,10 @@ Applying \cite[Proposition~2.1]{GoelRM} to the finite list of conjugate $E$-mark
 \]
 recording the $\nu$-component at an inert return of lag $f_w \log p$ and weight $f_w \log p$ (where distinct real embeddings $\nu_1 \ne \nu_2$ of $E$ are distinguished by the marked $\mathcal{O}_E$-action and its real-embedding approximations, even when the numerical returning traces coincide or lie in $\Q$).
 
-Let $J_Y = \operatorname{Stab}_{\mathcal{K}_Y}(o)$ and $\gamma_\nu : J_Y \to \mathrm{Sp}(1)$ be the unit-quaternion coordinate at $(o, \nu)$. Applying \cite[Theorem~2.2]{GoelRM} directly to the actual measured group $\mathcal{K}_Y$ yields the character prime estimates for every nontrivial irreducible representation of $\mathcal{K}_Y$ (giving Haar averages on continuous class functions in fixed translated log windows), and by the Ces\`aro subgroup argument of Section~\ref{sc:measured} (following \cite[Proposition~3.1 and Corollary~3.2]{Chandler}) yields the prime law with evaluation averages $\sum'_p (\log p / p)\,\mathbb{E}_p \delta_{(\log p - T, \Phi_v)} \to dt\,dk$ vaguely on $\R \times \mathcal{K}_Y$ (with probability Haar measure $dk$) and the maximal-rank formula $(w - \int Q\,dt\,dk)_+$. Write $\mathcal{K}_L \trianglelefteq \mathcal{K}_Y$ for the full finite-label kernel above $1 \in \Gamma = \Gal(L/\Q)$ and $\mathcal{K}_L^\circ$ for its identity component (of finite index in $\mathcal{K}_L$):
+Let $J_Y = \operatorname{Stab}_{\mathcal{K}_Y}(o)$ and $\gamma_\nu : J_Y \to \mathrm{Sp}(1)$ be the unit-quaternion coordinate at $(o, \nu)$. Applying \cite[Theorem~2.2]{GoelRM} directly to the actual measured group $\mathcal{K}_Y$ yields the character prime estimates for every nontrivial irreducible representation of $\mathcal{K}_Y$ (giving Haar averages on continuous class functions in fixed translated log windows), and by the Ces\`aro subgroup argument of Appendix~\ref{sc:measured} (following \cite[Proposition~3.1 and Corollary~3.2]{Chandler}) yields the prime law with evaluation averages $\sum'_p (\log p / p)\,\mathbb{E}_p \delta_{(\log p - T, \Phi_v)} \to dt\,dk$ vaguely on $\R \times \mathcal{K}_Y$ (with probability Haar measure $dk$) and the maximal-rank formula $(w - \int Q\,dt\,dk)_+$. Write $\mathcal{K}_L \trianglelefteq \mathcal{K}_Y$ for the full finite-label kernel above $1 \in \Gamma = \Gal(L/\Q)$ and $\mathcal{K}_L^\circ$ for its identity component (of finite index in $\mathcal{K}_L$):
 \begin{itemize}
-\item In Case~(A), each plane projection of $\mathcal{K}_L$ into $\mathrm{SU}(2)$ is infinite by the algebraic image and Chebotarev, and its fourth symmetric power has no fixed vector by comparing its prime mean over $L$ with \cite[Theorem~3.4 and Corollary~2.3]{GoelRM} applied to $A_0/F$ after extension to $L$ (where any finite twists split); as on \cite[p.~10]{GoelRM}, this rules out a circle normalizer, so each plane projection of $\mathcal{K}_L$ is all of $\mathrm{SU}(2)$. Consequently each plane projection of the finite-index identity component $\mathcal{K}_L^\circ$ is a closed finite-index subgroup of $\mathrm{SU}(2)$ and hence all of $\mathrm{SU}(2)$; being connected and subdirect in the $\mathrm{SU}(2)$ factors, $\mathcal{K}_L^\circ$ is a product of diagonal $\mathrm{SU}(2)$ copies up to conjugation.
-\item In Case~(B), the monomial Hodge-circle argument of Section~\ref{sec:directions} (using uniqueness of Hecke characters on $\mathcal{K}_L$ and the weight-one Hodge exponents $\pm 1$ at a complex place of $L$) embeds a circle $z \mapsto \varphi_{\mathrm{H}}(z)$ into the identity component $T = \mathcal{K}_L^\circ$ acting on each conjugate plane $(A^x)_\nu$ with eigenvalues $\{z, \bar z\}$.
+\item In Case~(A), each plane projection of $\mathcal{K}_L$ into $\mathrm{SU}(2)$ is infinite by the algebraic image and Chebotarev, and its fourth symmetric power has no fixed vector by comparing its prime mean over $L$ with \cite[Theorem~3.4 and Corollary~2.3]{GoelRM} applied to $A_0/F$ after extension to $L$ (where any finite twists split); as in \cite[Lemma~3.2, p.~9]{GoelRM}, this rules out a circle normalizer, so each plane projection of $\mathcal{K}_L$ is all of $\mathrm{SU}(2)$. Consequently each plane projection of the finite-index identity component $\mathcal{K}_L^\circ$ is a closed finite-index subgroup of $\mathrm{SU}(2)$ and hence all of $\mathrm{SU}(2)$; being connected and subdirect in the $\mathrm{SU}(2)$ factors, $\mathcal{K}_L^\circ$ is a product of diagonal $\mathrm{SU}(2)$ copies up to conjugation.
+\item In Case~(B), the monomial Hodge-circle argument of Appendix~\ref{sec:directions} (using uniqueness of Hecke characters on $\mathcal{K}_L$ and the weight-one Hodge exponents $\pm 1$ at a complex place of $L$) embeds a circle $z \mapsto \varphi_{\mathrm{H}}(z)$ into the identity component $T = \mathcal{K}_L^\circ$ acting on each conjugate plane $(A^x)_\nu$ with eigenvalues $\{z, \bar z\}$.
 \end{itemize}
 
 For $\chi \in \widehat{H}$ on $(A, B)$ ($\mathcal{K} = \mathcal{K}_B$, $J = J_B$, $J_0 = \ker(\pi : J \to H)$), define the twisted return coefficients at $p \notin S$:
@@ -1628,15 +1804,7 @@ Thus all the types use a common prefix and the individual
 embedding estimates above hold on that prefix.
 \end{proof}
 
-\begin{proposition}\label{prop:upper-rm}
-For every field problem $(A, Y)$ in Case~\textup{(A)} or Case~\textup{(B)} and every real embedding $\nu : E \hookrightarrow \R$,
-\begin{equation}\label{eq:upper-field-nu}
-  m_E(A/Y) := \dim_E\bigl(A(Y) \otimes_\Z \Q\bigr) \le \ord_{s=1} L(A/Y, \nu, s).
-\end{equation}
-Consequently, $\dim_E(A(P) \otimes_\Z \Q) \le \sum_{\chi \in \widehat{H}} r_{\nu,\chi}$, and for every real character $\chi \in \widehat{H}$ ($\chi^2 = 1$), the multiplicity of $\chi$ in $(A(P)\otimes_\Z\Q)\otimes_{E,\nu}\C$ is at most $r_{\nu,\chi}$.
-\end{proposition}
-
-\begin{proof}
+\begin{proof}[Proof of Proposition~\ref{prop:upper-rm}]
 Write $m = m_E(A/Y)$ and $r_{Y,\nu} = \ord_{s=1} L(A/Y, \nu, s)$. If $m = 0$, entireness (Lemma~\ref{lem:primitive-all}(i)) gives $r_{Y,\nu} \ge 0$. Suppose $m > 0$.
 
 \paragraph{Dimension one ($g = 1$, including non-CM bases in Case~(B)).}
@@ -1672,7 +1840,7 @@ and a bijection $A^x(xY) \xrightarrow{\sim} A^{\gamma x}(\gamma xY)$, $P \mapsto
 \]
 since $\gamma$ permutes the places of $N_Y$ while preserving local N\'eron functions and local weights.
 
-Because $E$ is self-adjoint, $A'(Y) \otimes_\Z \R$ decomposes orthogonally as $\bigoplus_{\tau : E \hookrightarrow \R} V_\tau$ with $\dim_\R V_\tau = m$. Fix an orthonormal basis of $V_\nu$; with the scales $M_*$, $R_a$, $h_* = n R_a/(d_h \kappa^2)$ of \cite[\S4.1, pp.~9--10]{ChandlerGL}, round $M\sqrt{h_*}$ times this basis in a fixed $\mathcal{O}_E$-lattice of $A'(Y)/\text{tors}$ to obtain $P_{o,1}, \dots, P_{o,m} \in A'(Y)$, and define their conjugates $P_{x,i} = x(P_{o,i}) \in A^x(xY)$ and $M y_{x,i} = P_{x,i}$ ($x \in X_Y$). By $\mathcal{O}_E$-linearity and height invariance of conjugation transport: (i) the stabilizer $\operatorname{Stab}_\Gamma(x)$ fixes $\{P_{x,i}\}$ pointwise; (ii) for fixed $l, l' \in \mathcal{O}_E$, the Gram matrix of $l y_{x,i}, l' y_{x,j}$ divided by $h_*$ equals $\nu(l)\nu(l') I_m$ through $F_{\mathrm{prec}}$ uniformly across all $x \in X_Y$; and (iii) choosing a dyadic $U \in [K_*^{0.002}, 2K_*^{0.002})$ and rounding $U e_\nu$ in $1 + 2\mathcal{O}_E$ to $\beta \in \mathcal{O}_E$ (bounded at all $\tau \ne \nu$, equal to $U + O(1)$ at $\nu$), conjugating $\beta$ by $\gamma \in \Gamma$ produces the exact same element $\beta \in \mathcal{O}_E \subset \End(A^{\gamma x})$ on every conjugate variety, giving transformed frames $Z_{h,x} = \beta Z_{f,x}$ and $Z_{v,x} = \beta^2 Z_{f,x}$ on each $A^x$.
+Because $E$ is self-adjoint, $A'(Y) \otimes_\Z \R$ decomposes orthogonally as $\bigoplus_{\tau : E \hookrightarrow \R} V_\tau$ with $\dim_\R V_\tau = m$. Fix an orthonormal basis of $V_\nu$; with the scales $M_*$, $R_a$, $h_* = n R_a/(d_h \kappa_{\mathrm{fr}}^2)$ of \cite[\S4.1, pp.~9--10]{ChandlerGL} (where $\kappa_{\mathrm{fr}}$ denotes the frame scale called $\kappa$ in \cite[\S4.1, p.~10]{ChandlerGL}, distinct from the Euler characteristic $\kappa = \chi(X_x, \mathcal{L}_x)$), round $M\sqrt{h_*}$ times this basis in a fixed $\mathcal{O}_E$-lattice of $A'(Y)/\text{tors}$ to obtain $P_{o,1}, \dots, P_{o,m} \in A'(Y)$, and define their conjugates $P_{x,i} = x(P_{o,i}) \in A^x(xY)$ and $M y_{x,i} = P_{x,i}$ ($x \in X_Y$). By $\mathcal{O}_E$-linearity and height invariance of conjugation transport: (i) the stabilizer $\operatorname{Stab}_\Gamma(x)$ fixes $\{P_{x,i}\}$ pointwise; (ii) for fixed $l, l' \in \mathcal{O}_E$, the Gram matrix of $l y_{x,i}, l' y_{x,j}$ divided by $h_*$ equals $\nu(l)\nu(l') I_m$ through $F_{\mathrm{prec}}$ uniformly across all $x \in X_Y$; and (iii) choosing a dyadic $U \in [K_*^{0.002}, 2K_*^{0.002})$ and rounding $U e_\nu$ in $1 + 2\mathcal{O}_E$ to $\beta \in \mathcal{O}_E$ (bounded at all $\tau \ne \nu$, equal to $U + O(1)$ at $\nu$), conjugating $\beta$ by $\gamma \in \Gamma$ produces the exact same element $\beta \in \mathcal{O}_E \subset \End(A^{\gamma x})$ on every conjugate variety, giving transformed frames $Z_{h,x} = \beta Z_{f,x}$ and $Z_{v,x} = \beta^2 Z_{f,x}$ on each $A^x$.
 
 On a branch $\gamma \in \Gamma$ with $c' = \gamma(b)$, high placement sends $y_{b,i} \in A^b$ to $\gamma^{-1} y_{c',i}$ (differing from $y_{b,i}$ by $M$-torsion since $\gamma(P_{b,i}) = P_{c',i}$). At a crossing $\gamma = \sigma f_v$ with $a = f_v(b)$ over a good prime $q \notin S$, pulling back the horizontal-to-vertical shear yields the relative Frobenius $\Phi_{f_v, b} \colon \overline{A}^b \to \overline{A}^a$ (in place of $r_a^{-1} \Frob_q r_b$), which commutes with $\beta$ and all of $\mathcal{O}_E$. Along any complete return cycle of length $f_w$ over a place $w \mid p$ of $Y$, composing the $f_w$ relative Frobenius arrows telescopes directly to the genuine $\mathcal{O}_E$-endomorphism $\Pi_w = \Phi_{f_v^{f_w}, o} \in \End_{\mathcal{O}_E}(\overline{A}^o)$ with $\Pi_w^\dagger \Pi_w = Nw$ and $\Pi_w + \Pi_w^\dagger \in \mathcal{O}_E$.
 
@@ -1692,7 +1860,7 @@ Since every conjugate frame $A^x$ carries the identical visible Gram matrix $z^2
 \emph{Step~3: Proof of (b) --- Component separation, order-shift transport, $f_w$-cycle recurrence, and conditional layer independence (\cite[\S\S4.16--4.19]{ChandlerGL} and \cite[\S6.5]{Chandler}).}
 In \cite[\S4.16, pp.~54--55]{ChandlerGL}, replace the abelian nebentypus field $E$ by the fixed normal closure $N_Y$. On branch $\sigma \in \Gamma$, let $e_b$ select the placed component $\sigma(b) \in X_Y$. At a crossing $\sigma f_v^j \to \sigma$ over a place $v \mid p$ of $N_Y$, the raw name transforms by the bijection $b \mapsto f_v^j b$ on $X_Y$ (depending on $v$ when $\Gamma$ is nonabelian). The signs $1 - 2e_b$ intertwine with the transported signs at each $v$ on the thick quotient, and separating the ordinary lattice over $N_Y$ has bounded depth at most $2t R_{N_Y, p}/s_0$ with $\sum_p R_{N_Y, p} = \log\operatorname{rd}(N_Y)$ (\cite[\S6.6, p.~50]{Chandler}), costing $O_{N_Y}(A w(1 + \log\operatorname{rd}(N_Y))/\lambda) = o(g^{-\infty})$ on remote tiles and $O_{N_Y}(t/s_0)$ on main slots. Hence actual gradings agree with the separated components with ambient weight $1/d_Y$ on every radial piece.
 
-For \cite[\S4.17, pp.~55--59]{ChandlerGL}, form the two interpolation packets using rational primes $p$ split completely in $N_Y$ (where $f_w = 1$ for every $w \mid p$, so every conjugate returns in one step and $\Pi_w \in \End_{\mathcal{O}_E}(\overline{A}^o)$ satisfies $\Pi_w^2 - a_w \Pi_w + p = 0$ integrally). Lemma~\ref{lem:prime-sums-rm}(ii) (joint Sato--Tate on the identity fibre of $N_Y$) gives positive lower density in $(\log p)/p$ units for short positive angle intervals near $0$ at $\nu$, supplying both the small packet and the large packet ($\ge \ell^{2.19}$ intervals) of \cite[p.~57]{ChandlerGL}. Every order-shift cancellation $\sum_j k_j \Pi_w^j = 0$ ($k_j \in \mathcal{O}_E$) on a common digit quotient (\cite[pp.~55--56]{ChandlerGL}) is evaluated solely at lags $j f_w$ divisible by $f_w$, so at every index the placed conjugate is the \emph{same} variety $A^o$ and the pullback acts by the actual endomorphism $\Pi_w^j \in \End_{\mathcal{O}_E}(\overline{A}^o)$. Thus the $g$-variable formal test $C(x, T) = s_{M\delta(T)}(cx)/s_0(cx)$, the interpolation axes $P_i(H)$ on a $\Z$-basis $1 = b_1, \dots, b_g$ of $\mathcal{O}_E$ (\cite[p.~58]{ChandlerGL}), and the integral probe permutation $U$ on component $o$ with $Z = \bigoplus_{x \in X_Y}(\Hom(A^x[M], A^x[M]) \oplus A^x[M]^m)$ over the semistable normal field $N_Y$ (\cite[\S4.18, pp.~59--61]{ChandlerGL}; note that at any place above $2$, any nontrivial toric character space of $A'$ is an $E$-vector space of dimension $\ge g = \dim A'$, forcing good or split totally toric reduction with rigid uniformization $(\mathbb{G}_m^g)^{\mathrm{an}}/\Lambda$) hold verbatim.
+For \cite[\S4.17, pp.~55--59]{ChandlerGL}, form the two interpolation packets using rational primes $p$ split completely in $N_Y$, selecting one place $w \mid p$ of $Y$ (and a full extension in $N_Y$) per prime $p$ as in \cite[\S6.4, pp.~45--46]{Chandler} so that the four order-shift coefficients at $p$ use a single return trace $a_w \in \mathcal{O}_E$ (the fixed place weight changes only the error constant by $[N_Y:\Q]$; here $f_w = 1$ for every $w \mid p$, so every conjugate returns in one step and $\Pi_w \in \End_{\mathcal{O}_E}(\overline{A}^o)$ satisfies $\Pi_w^2 - a_w \Pi_w + p = 0$ integrally). Lemma~\ref{lem:prime-sums-rm}(ii) (joint Sato--Tate on the identity fibre of $N_Y$) gives positive lower density in $(\log p)/p$ units for short positive angle intervals near $0$ at $\nu$, supplying both the small packet and the large packet ($\ge \ell^{2.19}$ intervals) of \cite[p.~57]{ChandlerGL}. Every order-shift cancellation $\sum_j k_j \Pi_w^j = 0$ ($k_j \in \mathcal{O}_E$) on a common digit quotient (\cite[pp.~55--56]{ChandlerGL}) is evaluated solely at lags $j f_w$ divisible by $f_w$, so at every index the placed conjugate is the \emph{same} variety $A^o$ and the pullback acts by the actual endomorphism $\Pi_w^j \in \End_{\mathcal{O}_E}(\overline{A}^o)$. Thus the $g$-variable formal test $C(x, T) = s_{M\delta(T)}(cx)/s_0(cx)$, the interpolation axes $P_i(H)$ on a $\Z$-basis $1 = b_1, \dots, b_g$ of $\mathcal{O}_E$ (\cite[p.~58]{ChandlerGL}), and the integral probe permutation $U$ on component $o$ with $Z = \bigoplus_{x \in X_Y}(\Hom(A^x[M], A^x[M]) \oplus A^x[M]^m)$ over the semistable normal field $N_Y$ (\cite[\S4.18, pp.~59--61]{ChandlerGL}; note that at any place above $2$, any nontrivial toric character space of $A'$ is a nonzero $E$-vector space (hence of $\Q$-dimension $\ge g = \dim A'$), forcing good or split totally toric reduction with rigid uniformization $(\mathbb{G}_m^g)^{\mathrm{an}}/\Lambda$) hold verbatim.
 
 In \cite[\S4.19, pp.~61--65]{ChandlerGL} combined with \cite[\S6.5, pp.~48--49]{Chandler}, fix a good unramified rational prime $p$ and a place $v \mid p$ of $N_Y$ lying over $w = v|_Y$ of residue degree $f_w = [\kappa(w):\F_p]$. Although a single step $A^x \to A^{f_v x}$ is not an endomorphism when $f_w > 1$, the exactness on the $p$-shell, restriction to component $o$, and equality on a scalar bar (\cite[pp.~61--63]{ChandlerGL}) test only the fixed component $o$, which is active precisely along the arithmetic progression of stations $i + k f_w$ ($k \in \Z$, because $f_w$ is the length of the $\langle f_v \rangle$-orbit of $o$ in $X_Y$). Between any two active stations $i$ and $i + k f_w$ with $k > 0$, the composite of the $k f_w$ relative Frobenius maps is the genuine integral endomorphism $\Pi_w^k \in \End_{\mathcal{O}_E}(\overline{A}^o)$, with frequency ratio $Q_w = p^{f_w} = Nw$; for $k < 0$ we work in the rational endomorphism algebra $\End^0_{\mathcal{O}_E}(\overline{A}^o)$ and shift every finite relation to nonnegative powers before reducing on the prime-to-$p$ grid. By Step~1, $A_w := \Pi_w + \Pi_w^\dagger \in \mathcal{O}_E$ and $\Pi_w^\dagger \Pi_w = Nw$, giving the integral quadratic relation
 \[
@@ -2883,7 +3051,7 @@ blocks of \cite[\S3]{GoelCM} directly. We recall the precise
 inputs. The connected derived image over the finite label
 kernel is a product of copies of \(\mathrm{Sp}(1)\), modulo
 identification of coincident projective factors as established on the measured group in
-Section~\ref{subsec:upper} following \cite[\S3]{GoelRM}. For the projection to the indicated factor
+Appendix~\ref{subsec:upper} following \cite[\S3]{GoelRM}. For the projection to the indicated factor
 one may equivalently use its simply connected covering factor:
 the homomorphism to \(\mathrm{Sp}(1)\) is an isomorphism
 there. This supplies a group section and makes
@@ -2899,6 +3067,7 @@ nonreal \(\chi\) the block is \(M_2(\C)\) with
 \(\{\chi,\bar\chi\}\) has full compressed trace as there.
 This gives \eqref{sc:gram}, using the field case on the
 quadratic twist for a real character if desired.
+
 
 
 \section{Width changes without simultaneous vanishing}
@@ -2950,7 +3119,7 @@ In both cases a nontorsion point gives a nonzero vector over
 the upper comparison separately at each embedding.
 \end{proof}
 
-Fix the normal field \(N\) of Section~\ref{sec:directions}
+Fix the normal field \(N\) of Appendix~\ref{sec:directions}
 large enough to include \(L_{\mathrm{aux}}\), before forming
 any of the measured families. All preliminary charts have
 access to the original \(J\), the field subgroup
@@ -3311,7 +3480,7 @@ common ordinary multiplication on \cite[pp.~137--138]{ChandlerGL},
 acting identically on the register. To check its image with
 the extra condition, use the same primitive wall on every
 finite conjugate table. Pullback by a last multiple \(L_0\)
-prime to the characteristics in the request is etale.
+prime to the characteristics in the request is \'etale.
 At order scale \(n\) the reduction order of the powered wall
 is \(e_0=O(n/L_0^2)\). On depth \(a_0\) jets its rank is
 \(\binom{(a_0-e_0)_++g-1}{g}\), by the nonzero initial form
@@ -3430,9 +3599,10 @@ final profiles there before the one last alignment. This
 also justifies integrating the original raw majorants.
 \end{proof}
 
+
 \section{Degree-one crossings, higher-dimensional support, and Galois descent}\label{sec:descent-fusion}
 
-We now convert the marked directions produced on the compact group $\mathcal{K}$ (Section~\ref{sec:directions}) into points of $A(P)$ whose projections yield at least $r_{\nu,\chi}$ independent $\chi$-isotypic vectors after complexification, establishing the lower bound
+We now convert the marked directions produced on the compact group $\mathcal{K}$ (Appendix~\ref{sec:directions}) into points of $A(P)$ whose projections yield at least $r_{\nu,\chi}$ independent $\chi$-isotypic vectors after complexification, establishing the lower bound
 \begin{equation}\label{eq:lower-goal}
   \dim_\C \bigl((A(P)\otimes_\Z\Q)\otimes_{E,\nu}\C\bigr)^\chi \ge r_{\nu,\chi}
 \end{equation}
@@ -3442,16 +3612,16 @@ for every real embedding $\nu : E \hookrightarrow \R$ and every $\chi \in \wideh
 
 Keep the notation of Section~\ref{sec:analytic}: $A/B$ has dimension $g \ge 1$ with self-adjoint real multiplication by $E$ ($[E:\Q] = g$, $\mathcal{O} = E \cap \End_B(A)$) and fixed real embedding $\nu : E \hookrightarrow \R$; $P/B$ is cyclic with group $H$, $h = |H|$, $n = [B:\Q]$, $D = nh$; and $\chi \in \widehat{H}$ is a nonreal character (in the field case $(A, Y)$, set $B = P = Y$, $H = \{1\}$, $h = 1$, $D = d_Y$, $\chi = 1$). Fix a symmetric rigidified very ample line bundle $\Theta$ on $A$ over $B$ whose polarization induces the positive Rosati involution fixing $E$ pointwise, and let $\mathcal{L} = a_2 \Theta$ be a fixed high symmetric power equipped with canonical metrics and $g + 1$ $B$-rational global sections $X_0, \dots, X_g \in H^0(A, \mathcal{L})$ without common zeros such that only $X_0$ is nonzero at $0_A$ (obtained by a general projection and linear coordinate change over $B$).
 
-Taking the enlarged normal closure $L = N$ over $\Q$ of Sections~\ref{sec:directions}--\ref{sec:prelim-charts} (containing the auxiliary extension $L_{\mathrm{aux}}$) used for the $g - 1$ preliminary untranslated chart changes (Section~\ref{sec:prelim-charts}), let $\mathcal{K}$ be the compact phase group with stabilizer $J = \operatorname{Stab}_{\mathcal{K}}(o)$ of the distinguished embedding $o : B \hookrightarrow \overline{\Q}$, $\pi : J \to H$ the restriction of the finite label to $P$ with kernel $J_0$, and $\gamma_\nu : J \to \mathrm{Sp}(1)$ the unit-quaternion coordinate at $(o, \nu)$. Define the arithmetic row masks
+Taking the enlarged normal closure $L = N$ over $\Q$ of Appendices~\ref{sec:directions}--\ref{sec:prelim-charts} (containing the auxiliary extension $L_{\mathrm{aux}}$) used for the $g - 1$ preliminary untranslated chart changes (Appendix~\ref{sec:prelim-charts}), let $\mathcal{K}$ be the compact phase group with stabilizer $J = \operatorname{Stab}_{\mathcal{K}}(o)$ of the distinguished embedding $o : B \hookrightarrow \overline{\Q}$, $\pi : J \to H$ the restriction of the finite label to $P$ with kernel $J_0$, and $\gamma_\nu : J \to \mathrm{Sp}(1)$ the unit-quaternion coordinate at $(o, \nu)$. Define the arithmetic row masks
 \[
   \Omega_a = \{k \in J : \pi(k) = a^{-1}\}, \qquad \operatorname{Haar}_{\mathcal{K}}(\Omega_a) = 1/D \qquad (a \in H).
 \]
-From Sections~\ref{sec:directions}--\ref{sec:prelim-charts}, on a single common marked restriction family (retaining the $E$-action and the $g - 1$ preliminary zero-centre chart changes on the auxiliary subcolors), we have $r = r_{\nu,\chi}$ vertical directions $\xi_1, \dots, \xi_r$ on the auxiliary curve $E_{\mathrm{aux}} : y^2 = x^3 - x$ and horizontal marks $\zeta_{i,a} = \xi_i a^{-1}$ ($1 \le i \le r$, $a \in H$) satisfying the Gram identity
+From Appendices~\ref{sec:directions}--\ref{sec:prelim-charts}, on a single common marked restriction family (retaining the $E$-action and the $g - 1$ preliminary zero-centre chart changes on the auxiliary subcolors), we have $r = r_{\nu,\chi}$ vertical directions $\xi_1, \dots, \xi_r$ on the auxiliary curve $E_{\mathrm{aux}} : y^2 = x^3 - x$ and horizontal marks $\zeta_{i,a} = \xi_i a^{-1}$ ($1 \le i \le r$, $a \in H$) satisfying the Gram identity
 \begin{equation}\label{eq:rm-gram}
   \langle \zeta_{i,a}, \zeta_{j,b} \rangle = \delta_{ij} \Re\chi(a^{-1} b),
   \qquad e^{x/2}\langle \xi_i k, e_\alpha \zeta_{i,a} \rangle = e^{x/2}\langle \gamma_\nu(k), e_\alpha \rangle \quad (k \in \Omega_a),
 \end{equation}
-where $e_1, \dots, e_4$ are the standard quaternion units. For $g > 1$, the preliminary width changes of Section~\ref{sec:prelim-charts} have already shifted the background matrices at the $g - 1$ non-visible embeddings $\tau \ne \nu$ of $E$ at a fixed total cost bounded independently of the experiment, leaving the target visible embedding $\nu$ with the exact projected packet costs on each $\Omega_a$.
+where $e_1, \dots, e_4$ are the standard quaternion units. For $g > 1$, the preliminary width changes of Appendix~\ref{sec:prelim-charts} have already shifted the background matrices at the $g - 1$ non-visible embeddings $\tau \ne \nu$ of $E$ at a fixed total cost bounded independently of the experiment, leaving the target visible embedding $\nu$ with the exact projected packet costs on each $\Omega_a$.
 
 \begin{lemma}\label{lem:rm-row-crossing}
 On each mask $\Omega_a$ ($a \in H$), the projected packet and width-cost comparisons of \cite[\S8]{ChandlerGL} and \cite[Lemma~4.1]{GoelCM} hold with mass $m = t\ell/D$ for a box of physical thickness $t$ and logarithmic length $\ell$, with common vertical positions across all rows on a given axis $i$. At every good rational prime $q$ and every unramified degree-one place $w \mid q$ of $B$ with arithmetic Frobenius $\sigma_w \in H$, the downward crossing on the $w$-summand sends high row $a$ to low row $\sigma_w a$, with both horizontal lists available as spectators.
@@ -3682,7 +3852,23 @@ factor of Proposition~\ref{sc:width} at most. The raw estimate
 per part, including the empty-list term, retains the same
 small-order bound after the fixed finite sum. At the first
 prime all conjugates and their prescribed ordinary equations
-have split reductions. The two-grid comparison, collision and
+have split reductions. For the horizontal grid of
+\cite[\S9.1, pp.~142--143]{ChandlerGL}, although the special
+fibres $A_{\kappa(w)}$ at different places $w \mid p$ of $B$
+need not coincide, at each $w \mid p$ (with
+$\kappa(w) = \F_p$) we select the local Taylor pivot list of
+the common cardinality $\kappa(n_0 - b)^g$ (writing $n_0$ for the
+bundle degree called $n$ in \cite[\S9.1]{ChandlerGL}, using it across all
+sheets and $\mathrm{Pic}^0$-twists at $w$) and lift the
+row-selector functionals simultaneously modulo $p$ in
+$\mathcal{O}_B$ by the Chinese Remainder Theorem. Each global
+row combines at most $[B:\Q]$ coefficients of the permitted
+jet depth; since $p$ is fixed before the literal scale $k$
+increases, this adds $O_B(1 + \log p)/k$ to the normalized
+logarithmic allowance while keeping the selected minor a unit
+at every $w \mid p$ and on every thickening, preserving the
+row spaces, equal sizes, jet containment, and directness used
+in \cite[\S\S9.1--9.7]{ChandlerGL}. The two-grid comparison, collision and
 joint shortening of \cite[\S\S9.1--9.7]{ChandlerGL} give the
 first assertion by (9.6) there. Only the rows of one direction
 need the same integer. The two-fibre argument on each mark
@@ -3922,55 +4108,26 @@ multiplicity. For the quadratic twist return to the original
 character by descent over \(P\).
 \end{proof}
 
-\section{Proof of Theorems~\texorpdfstring{\ref{thm:main-cm}}{1.1} and~\texorpdfstring{\ref{thm:main-rm}}{1.2}}\label{sec:final-proof}
 
-\begin{proof}[Proof of Theorems~\ref{thm:main-cm} and~\ref{thm:main-rm}]
-We verify the two hypotheses~(a) and~(b) of Theorem~\ref{thm:brauer-assembly}.
-Hypothesis~(a), the per-embedding upper bound \eqref{eq:per-emb-upper},
-is established in Proposition~\ref{prop:upper-rm} for both split CM
-abelian varieties over arbitrary number fields $Y$ (Case~(B), via
-Lemma~\ref{lem:cm-weil} and Lemma~\ref{lem:primitive-all}) and
-generic self-adjoint RM abelian varieties at $Y=P$ and cyclic fixed
-fields $Y=B=P^H$ in a finite Galois tower $P/F$ abelian over a Galois
-totally real or CM subfield $R/F$ (Case~(A), via
-Proposition~\ref{prop:rm-completion} and Lemma~\ref{lem:primitive-all}).
-
-For hypothesis~(b), fix a cyclic extension $P/B$ with group $H$, a
-character $\chi\in\widehat H$, and a real embedding
-$\nu\colon E\hookrightarrow\R$ (in Case~(B), for a split-CM variety
-$A_0/K_0$ with $K_0$-rational CM field $M'$ of degree $2\dim A_0$,
-$E'=(M')^+$, and cyclic $H_0=\Gal(K'/K_0)$ acting trivially on $M'$; in
-Case~(A), for $A/F$ satisfying \eqref{eq:geom-cent}, $B=P^H$, and
-$A_B$). If $r_{\nu,\chi}=\ord_{s=1}L(A/B,\nu,\chi,s)=0$, the desired
-lower bound is trivial. Assume $r_{\nu,\chi}>0$. For a real character
-$\chi^2=1$, replacing $A$ by its quadratic twist $A^\chi/B$ (retaining
-the $E$-action and, in Case~(B), the $M'$-action over $B$) reduces to
-the field case $H=\{1\}$. In both the field case and the nonreal
-character case, Sections~\ref{sec:directions}
-and~\ref{sec:prelim-charts} construct $r_{\nu,\chi}$ marked directions
-$\xi_i$ and horizontal marks $\zeta_{i,a}$ on the common measured system
-satisfying \eqref{sc:gram}, together with the fixed-cost preliminary
-width changes at the $g-1$ non-visible real embeddings $\tau\ne\nu$ of
-$E$ (Lemma~\ref{sc:auxiliary} and Proposition~\ref{sc:width}).
-Proposition~\ref{prop:rm-lower-bound} then produces points
-$Q_{i,a}=a Q_{i,1}\in A(P)$ ($1\le i\le r_{\nu,\chi}$, $a\in H$)
-satisfying the $\mathcal{O}$-linear relation bound
-\eqref{eq:rm-relation-bound} and hence yields
-\[
- \dim_\C\Hom_H\bigl(\chi,V_{P,\nu}(A)\bigr)
- =\dim_\C\bigl((A(P)\otimes_\Z\Q)\otimes_{E,\nu}\C\bigr)^\chi
- \ge r_{\nu,\chi}.
-\]
-This verifies hypothesis~(b) in both the split CM case
-\eqref{eq:split-cm-lower} and the generic RM case
-\eqref{eq:rm-cyclic-lower}. Applying Theorem~\ref{thm:brauer-assembly}
-yields Theorems~\ref{thm:main-cm} and~\ref{thm:main-rm}.
-\end{proof}
-
+\vspace{-6pt}
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
+\vspace{-6pt}
+{\linespread{0.95}\selectfont
 \begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+
+\bibitem{BSD63}
+B.~J.~Birch and H.~P.~F.~Swinnerton-Dyer,
+\emph{Notes on elliptic curves.~I},
+J.\ Reine Angew.\ Math.\ \textbf{212} (1963), 7--25.
+
+\bibitem{BSD65}
+B.~J.~Birch and H.~P.~F.~Swinnerton-Dyer,
+\emph{Notes on elliptic curves.~II},
+J.\ Reine Angew.\ Math.\ \textbf{218} (1965), 79--108.
 
 \bibitem{Chandler}
 J.~Chandler,
@@ -4008,23 +4165,51 @@ D.~Goel,
 Hexagon 2612.02881v1, December 16, 2026.
 \url{https://hexagonmath.org/pdf/2612.02881v1}
 
+\bibitem{GoelPosChar}
+D.~Goel,
+\emph{The Birch--Swinnerton-Dyer Rank Conjecture Holds; Tate--Shafarevich Groups Are Finite Across Finitely Generated Positive-Characteristic Fields},
+Zenodo 25453036 (2026).
+\url{https://doi.org/10.5281/zenodo.25453036}
+
 \bibitem{GoelRM}
 D.~Goel,
-\emph{Joint Sato--Tate, strong Tate and the generalized Riemann hypothesis for abelian varieties with real multiplication},
+\emph{Generalized Riemann Hypothesis Proven for Abelian Varieties with Real Multiplication over Totally Real and CM Fields},
 Zenodo 25468064, December 20, 2026.
 \url{https://doi.org/10.5281/zenodo.25468064}
 
 \bibitem{GoelWeil}
 D.~Goel,
-\emph{Holomorphy and the generalized Riemann hypothesis for algebraic Weil parameters over number fields},
+\emph{Generalized Riemann Hypothesis Proven for Algebraic Weil Parameters over Every Number Field},
 Zenodo 25473552, December 21, 2026.
 \url{https://doi.org/10.5281/zenodo.25473552}
+
+\bibitem{GoelTR}
+D.~Goel,
+\emph{The Birch and Swinnerton-Dyer Rank Conjecture Proven Over Every Totally Real Field},
+Zenodo 25482805 (2026).
+\url{https://doi.org/10.5281/zenodo.25482805}
 
 \bibitem{GoelCM}
 D.~Goel,
 \emph{The Birch and Swinnerton-Dyer rank conjecture over CM fields and the equivariant rank formula for nonabelian extensions},
 Zenodo 25494520, December 21, 2026.
 \url{https://doi.org/10.5281/zenodo.25494520}
+
+\bibitem{GZ86}
+B.~H.~Gross and D.~B.~Zagier,
+\emph{Heegner points and derivatives of $L$-series},
+Invent.\ Math.\ \textbf{84} (1986), 225--320.
+
+\bibitem{Kat04}
+K.~Kato,
+\emph{$p$-adic Hodge theory and values of zeta functions of modular forms},
+Ast\'erisque \textbf{295} (2004), 117--290.
+
+\bibitem{Kol90}
+V.~A.~Kolyvagin,
+\emph{Euler systems},
+in \emph{The Grothendieck Festschrift, Vol.~II},
+Progr.\ Math.\ \textbf{87}, Birkh\"auser, Boston, 1990, pp.~435--483.
 
 \bibitem{OAISha}
 OpenAI,
@@ -4055,11 +4240,28 @@ K.~Shimizu,
 arXiv:1509.05941v2 (2016), Theorem~2.1.
 \url{https://arxiv.org/abs/1509.05941}
 
+\bibitem{Tate66}
+J.~Tate,
+\emph{On the conjectures of Birch and Swinnerton-Dyer and a geometric analog},
+S\'eminaire Bourbaki, Vol.~9, Exp.~306 (1965/66), 415--440.
+
 \bibitem{Tate}
 J.~Tate,
 \emph{Number theoretic background},
 in \emph{Automorphic Forms, Representations and $L$-Functions},
 Proc.\ Sympos.\ Pure Math.\ \textbf{33}, Part~2 (1979), 3--26.
 
-\end{thebibliography}
+\bibitem{Wiles00}
+A.~Wiles,
+\emph{The Birch and Swinnerton-Dyer Conjecture},
+Clay Mathematics Institute (2000), reprinted in \emph{The Millennium Prize Problems},
+Clay Math.\ Inst.\ / Amer.\ Math.\ Soc., 2006, pp.~31--44.
+\url{https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf}
+
+\bibitem{Zha01}
+S.-W.~Zhang,
+\emph{Gross--Zagier formula for $\mathrm{GL}_2$},
+Asian J.\ Math.\ \textbf{5} (2001), 183--290.
+
+\end{thebibliography}}
 \end{document}

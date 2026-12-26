@@ -1,40 +1,44 @@
 # Birch and Swinnerton-Dyer Rank Conjecture Proven in Every Dimension for Complex and Real Multiplication
 
-**Author:** Dave Goel  
-**Version:** v1 (December 21, 2026, 18:28 UTC)  
-**Zenodo DOI:** https://doi.org/10.5281/zenodo.25501472 (latest version: https://doi.org/10.5281/zenodo.25501471)  
-**MSC 2020:** 11G40 (Primary); 11G10, 11G15, 11F80 (Secondary)
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v2` (2026-12-26)  
+**Permanent record:** https://mathpreprints.org/FKWYD.RGOJR  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25643918  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25501471
 
 ## Abstract
 
-We prove the Birch and Swinnerton-Dyer rank conjecture and the equivariant Birch–Swinnerton-Dyer–Deligne–Gross rank conjecture for every abelian variety with potential complex multiplication of arbitrary dimension over every number field, and for every abelian variety with self-adjoint real multiplication of degree equal to its dimension (self-adjoint $`\mathrm{GL}_2`$-type) over every totally real or CM number field. For any number field $`F`$ of arbitrary signature, any abelian variety $`A/F`$ with potential complex multiplication, any finite Galois extension $`P/F`$ (without solvability or CM restrictions), and any finite-dimensional complex representation $`\rho`$ of $`\operatorname{Gal}(P/F)`$, we prove that the order of vanishing of the twisted $`L`$-function $`L(A/F,\rho,s)`$ at $`s=1`$ equals the multiplicity of $`\rho`$ in $`A(P)\otimes_{\mathbb{Z}}\mathbb{C}`$; in particular, $`\operatorname{rank} A(F)=\operatorname{ord}_{s=1}L(A/F,s)`$. For any totally real or CM field $`F`$ and any abelian variety $`A/F`$ of arbitrary dimension with $`F`$-rational self-adjoint real multiplication by a totally real field $`E`$ of degree $`\dim A`$, we prove $`\operatorname{rank} A(F)=\operatorname{ord}_{s=1}L(A/F,s)`$, separate the individual coefficient-field embeddings $`\sigma\colon E\hookrightarrow\mathbb{R}`$, and establish the equivariant Artin rank formula for every finite Galois extension $`P/F`$ that is abelian over a totally real or CM intermediate field Galois over $`F`$, as well as for all intermediate fields and $`F`$-isogenous products. The leading coefficient formula remains open.
+We prove the Birch and Swinnerton-Dyer rank conjecture in every dimension for two broad families of abelian varieties over number fields, together with the equivariant Birch–Swinnerton-Dyer–Deligne–Gross rank formula under the hypotheses below. First, for any number field F, any abelian variety A/F of dimension g ≥ 1 with potential complex multiplication, any finite Galois extension P/F, and any finite-dimensional complex representation ρ of G = Gal(P/F), the twisted L-function L(A/F, ρ, s) continues analytically to ℂ and satisfies ord_{s=1} L(A/F, ρ, s) = dim_ℂ Hom_G(ρ, A(P) ⊗_ℤ ℂ), where A(P) is the Mordell–Weil group; in particular, rank_ℤ A(F) = ord_{s=1} L(A/F, s). Second, for any totally real or complex-multiplication (CM) number field F, any g-dimensional abelian variety A/F with an F-rational action of a totally real field E of degree g fixed pointwise by the Rosati involution of an F-rational polarization, any finite Galois extension P/F abelian over an intermediate totally real or CM field Galois over F, every real embedding σ : E ↪ ℝ, and every finite-dimensional complex representation ρ of G = Gal(P/F), the factor L(A/F, σ, ρ, s) continues analytically to ℂ and satisfies ord_{s=1} L(A/F, σ, ρ, s) = dim_ℂ Hom_G(ρ, (A(P) ⊗_ℤ ℚ) ⊗_{E,σ} ℂ); the same equivariant and rank equalities hold over every intermediate field Y of P/F, and the total equalities extend to any abelian variety F-isogenous to a finite product of potentially CM and self-adjoint RM abelian varieties of these types (with individual real-embedding equalities factorwise on each RM factor). The leading coefficient formula is not addressed here.
+
+## Lean 4 Verification
+
+Proves 88 mapped declarations (78 unconditional pure-Mathlib theorems and consistency witnesses, plus 10 conditional headline deductions for Theorems 1.1–1.2, Theorem 2.4, and Theorem 2.6(i)–(ii)) from Lean's three standard axioms, assuming explicit arithmetic-geometry and cited-paper inputs (concrete abelian-variety, Mordell–Weil, ℓ-adic H¹_ét / Weil–Deligne, and Arakelov realizations plus the 15 cited papers—5 earlier papers by the author and 10 external references—which are not formalized in Lean); the leading-coefficient formula is not formalized.
+
+Theorem numbers as in version 2 of the paper.
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_bsd-rank-complex-real-multiplication/
 
 ## Contents
 
-- `bsd_rank_complex_real_multiplication_v1.pdf` — Preprint PDF (53 pages).
-- `bsd_rank_complex_real_multiplication_v1.tex` — Self-contained LaTeX source (`amsart`, builds cleanly with `latexmk -pdf` or `pdflatex`).
-- `timestamps/` — Cryptographic timestamp proofs (RFC 3161 and OpenTimestamps).
+- `paper/bsd_rank_complex_real_multiplication.pdf`: the paper (v2, 58 pages).
+- `paper/bsd_rank_complex_real_multiplication.tex`: its LaTeX source.
+- `paper/fig1_cm_scope.pdf, paper/fig2_rm_scope.pdf`: the figures.
+- `lean/` and `comparator/`: the Lean 4 formalization.
+- `SHA256SUMS`: checksums of the files.
 
-## Build Instructions
+Earlier versions remain available at their tags.
 
-```bash
-latexmk -pdf -interaction=nonstopmode bsd_rank_complex_real_multiplication_v1.tex
-```
+## License
 
-## Status
-
-Lean formalization forthcoming.
-
-## Rights
-
-All rights reserved.
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-21 18:38:12 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981106** (`2026-12-21 21:48:21 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_bsd-rank-complex-real-multiplication/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_bsd-rank-complex-real-multiplication/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-21 18:38:12 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981106** (`2026-12-21 21:48:21 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
