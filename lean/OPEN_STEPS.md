@@ -1,3 +1,5 @@
+> **Status update (Partial formalization — supersedes earlier scope statements below):** The 10 conditional headline deductions (and `prop64_from_separated_inputs` with its 2 assembly wrappers) are currently vacuous for positive analytic rank (`r > 0`) due to a quantifier bug in `Inputs.Prop64SeparatedInputs.sec4b` that forces `r = 0`, and additional own-paper steps remain packaged inside the typed input structures. See [`README.md`](README.md) for the current scope summary; a repaired formalization is forthcoming.
+
 # Library Boundary and Closed Own-Paper Steps (`BSDArtinCMRM`)
 
 This note records the scope of the Lean 4 (`v4.35.0`, pinned Mathlib `56a00585`) formalization of *Birch and Swinnerton-Dyer Rank Conjecture Proven in Every Dimension for Complex and Real Multiplication* and documents how all six previously open Block 5 own-paper steps are now proved in Lean from separated cited-input structures.

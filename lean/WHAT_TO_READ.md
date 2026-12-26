@@ -1,3 +1,5 @@
+> **Status update (Partial formalization — supersedes earlier scope statements below):** The 10 conditional headline deductions (and `prop64_from_separated_inputs` with its 2 assembly wrappers) are currently vacuous for positive analytic rank (`r > 0`) due to a quantifier bug in `Inputs.Prop64SeparatedInputs.sec4b` that forces `r = 0`, and additional own-paper steps remain packaged inside the typed input structures. See [`README.md`](README.md) for the current scope summary; a repaired formalization is forthcoming.
+
 # What to Read: `BSDArtinCMRM`
 
 Guide to the Lean 4 (`v4.35.0`, Mathlib `56a00585`) formalization of *Birch and Swinnerton-Dyer Rank Conjecture Proven in Every Dimension for Complex and Real Multiplication* (aligned with version 1 of the paper, Zenodo `10.5281/zenodo.25501472`).
